@@ -5,3 +5,5 @@ Siberian Husky, German Shepherd, Dalmatian, Golden Retriever, Border Collie, Cor
 Changed for this game: fewer triangles, smaller textures and a different file format.
 
 **3D engine:** [three.js](https://threejs.org), MIT licence.
+
+**Online play:** [PeerJS](https://peerjs.com), MIT licence.
