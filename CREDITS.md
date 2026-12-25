@@ -14,7 +14,9 @@ Changed for this game: fewer triangles, smaller textures and a different file fo
 
 **Dog movement:** real dog recordings from [motion_imitation](https://github.com/erwincoumans/motion_imitation).
 
-**Barks:** "Barking Dog" by Suprasummun and "Dog Barking" by Jace, both CC0 on [freesound.org](https://freesound.org).
+**Dog voices, engines, horns, glass and nature:** CC0 recordings from [freesound.org](https://freesound.org), picked from [ESC-50](https://github.com/karolpiczak/ESC-50), cut and cleaned for this game.
+
+**Music:** written for this game, played with the [FluidR3](https://member.keymusician.com/Member/FluidR3_GM/) instruments, MIT licence.
 
 **Bonnie and Bogart in 3D:** made with [Tripo](https://www.tripo3d.ai).
 
