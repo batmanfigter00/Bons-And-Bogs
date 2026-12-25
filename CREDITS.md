@@ -7,3 +7,5 @@ Changed for this game: fewer triangles, smaller textures and a different file fo
 **3D engine:** [three.js](https://threejs.org), MIT licence.
 
 **Online play:** [PeerJS](https://peerjs.com), MIT licence.
+
+**Tree bark and leaves:** photo textures from [EZ-Tree](https://github.com/dgreenheck/ez-tree) by Daniel Greenheck, MIT licence.
