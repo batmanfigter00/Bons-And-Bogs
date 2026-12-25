@@ -9,3 +9,13 @@ Changed for this game: fewer triangles, smaller textures and a different file fo
 **Online play:** [PeerJS](https://peerjs.com), MIT licence.
 
 **Tree bark and leaves:** photo textures from [EZ-Tree](https://github.com/dgreenheck/ez-tree) by Daniel Greenheck, MIT licence.
+
+**Townspeople:** bodies, hair and clothes from the [MakeHuman community](http://www.makehumancommunity.org/), CC0.
+
+**Dog movement:** real dog recordings from [motion_imitation](https://github.com/erwincoumans/motion_imitation).
+
+**Barks:** "Barking Dog" by Suprasummun and "Dog Barking" by Jace, both CC0 on [freesound.org](https://freesound.org).
+
+**Bonnie and Bogart in 3D:** made with [Tripo](https://www.tripo3d.ai).
+
+**Cats:** "Bengal Cat" from [mint.gg](https://mint.gg/free-3d-models/bengal-cat), CC0, rigged in [vibe-aquarium-sim](https://github.com/deadronos/vibe-aquarium-sim). Recoloured for this game.
