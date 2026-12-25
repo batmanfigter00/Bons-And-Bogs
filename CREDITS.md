@@ -19,3 +19,5 @@ Changed for this game: fewer triangles, smaller textures and a different file fo
 **Bonnie and Bogart in 3D:** made with [Tripo](https://www.tripo3d.ai).
 
 **Cats:** "Bengal Cat" from [mint.gg](https://mint.gg/free-3d-models/bengal-cat), CC0, rigged in [vibe-aquarium-sim](https://github.com/deadronos/vibe-aquarium-sim). Recoloured for this game.
+
+**People:** [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) avatars, MIT licence, from [rocketbox-threejs](https://github.com/ch-bas/rocketbox-threejs). Changed for this game: fitted to our own skeleton, smaller textures and a different file format. The licence is in people/LICENSE.txt.
