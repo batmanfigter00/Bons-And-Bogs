@@ -2270,7 +2270,7 @@ flyTongue=d=>{const q=d.winK||0,f=d.ft;if(!f)return;const T0=d.JW.children[0];if
  // centre line: out of the front corner of the mouth, round the lip, back along the cheek
  for(let k=0;k<=9;k++){const u=k/9,fl=Math.max(0,u-.2),ph=time*(17+13*w)-u*5.4,o=Math.sin(Math.min(1,u*2.4)*1.57),cx=-.03-o*(d.i?.105:.115)-(Math.sin(ph*.72)*.06+.2)*fl,cy=.012-o*.045+(Math.sin(ph)*(.085+.05*w)-.05)*fl,cz=(d.i?.2:.2)+o*.05-L*Math.pow(fl,1.05)*1.3,th=o*1.15+Math.sin(ph*.8)*.35*fl,wd=.054*B*(1-.2*u*u)*(k==9?.6:k==0?.8:1),c=Math.cos(th),s=Math.sin(th);for(let j=0;j<5;j++){const a=(j-2)/2,g=.008*(1-a*a);p.setXYZ(k*5+j,cx+a*wd*c-g*s,cy+a*wd*s+g*c,cz);nn.setXYZ(k*5+j,-s+a*.35*c,c+a*.35*s,0)}}p.needsUpdate=nn.needsUpdate=true};
 TGM.side=THREE.DoubleSide;TGM.roughness=.34;TGM.vertexColors=true;
-const stepRide=dt=>{const c=ride,dm=Math.min(1.5,c.dm||0),Q0_=dm>.15&&crCar(c)?{...c.k.st,top:c.k.st.top*(1-.42*Math.min(1,dm))*(c.lw?.62:1),acc:c.k.st.acc*(1-.4*Math.min(1,dm)),grip:c.k.st.grip*(1-.3*Math.min(1,dm))}:c.k.st;if(Q0_.fly)return stepFly(c,Q0_,dt);const tu=c.tune||0,T=tu?{...Q0_,top:Q0_.top*(1+tu*.12),acc:Q0_.acc*(1+tu*.2)}:Q0_,fl=Q0_.boat?(x,z,y)=>Math.max(floorAt(x,z,y),wvY(x,z)+.12):floorAt;if(c.lp)return stepLoop(c,dt);if(c.gr&&Math.abs(c.p.z-144)<3.2&&Math.abs(c.p.x+52)<1.4&&Math.abs(c.v.x)>10&&!Q0_.boat){c.lp={a:0,s:Math.sign(c.v.x),v:Math.max(17,Math.abs(c.v.x)),y:c.h[1]*c.sz};return}const gi=has(me,'giant'),rk=has(me,'rocket');c.cd-=dt;c.sz+=((gi?1.8:1)-c.sz)*Math.min(1,dt*4);const Z=c.sz,mag=me.brd?0:Math.min(1,Math.hypot(inp.x,inp.y)),back=inp.y<-.45,nit=(rk||inp.zoom&&me.zoom>0)&&mag>.1;me.zo=nit;if(me.zoom>=.2)me.tired=false;me.zoom=clamp(me.zoom+(nit&&!rk?-.22:.12)*dt,0,1);if(!rk&&me.zoom<=0)me.tired=true;if(me.tired)inp.zoom=false;
+const stepRide=dt=>{const c=ride,dm=c.hero?0:Math.min(1.5,c.dm||0),Q0_=dm>.15&&crCar(c)?{...c.k.st,top:c.k.st.top*(1-.42*Math.min(1,dm))*(c.lw?.62:1),acc:c.k.st.acc*(1-.4*Math.min(1,dm)),grip:c.k.st.grip*(1-.3*Math.min(1,dm))}:c.k.st;if(Q0_.fly)return stepFly(c,Q0_,dt);const tu=c.tune||0,T=tu?{...Q0_,top:Q0_.top*(1+tu*.12),acc:Q0_.acc*(1+tu*.2)}:Q0_,fl=Q0_.boat?(x,z,y)=>Math.max(floorAt(x,z,y),wvY(x,z)+.12):floorAt;if(c.lp)return stepLoop(c,dt);if(c.gr&&Math.abs(c.p.z-144)<3.2&&Math.abs(c.p.x+52)<1.4&&Math.abs(c.v.x)>10&&!Q0_.boat){c.lp={a:0,s:Math.sign(c.v.x),v:Math.max(17,Math.abs(c.v.x)),y:c.h[1]*c.sz};return}const gi=has(me,'giant'),rk=has(me,'rocket');c.cd-=dt;c.sz+=((gi?1.8:1)-c.sz)*Math.min(1,dt*4);const Z=c.sz,mag=me.brd?0:Math.min(1,Math.hypot(inp.x,inp.y)),back=inp.y<-.45,nit=(rk||inp.zoom&&me.zoom>0)&&mag>.1;me.zo=nit;if(me.zoom>=.2)me.tired=false;me.zoom=clamp(me.zoom+(nit&&!rk?-.22:.12)*dt,0,1);if(!rk&&me.zoom<=0)me.tired=true;if(me.tired)inp.zoom=false;
  let fx=Math.sin(c.yaw),fz=Math.cos(c.yaw),vf=c.v.x*fx+c.v.z*fz,vs=c.v.x*fz-c.v.z*fx;const dry=T.boat&&land(c.p.x,c.p.z)>WATER-.1;const top=(dry?4:T.top)*(nit?1.4:1)*(gi?1.1:1),want=mag<.12?0:back?-T.top*.4:top*mag;
  if(c.gr){const a=(mag<.12?9:want*vf<0?T.acc*2.2:T.acc*(nit?1.7:1))*dt;vf+=clamp(want-vf,-a,a);vs*=Math.exp(-T.grip*dt*(c.slp>0?.22:1)*(Math.abs(inp.x)>.75&&vf>T.top*.6?.35:1))}c.slp=Math.max(0,(c.slp||0)-dt);if(c.spn){c.yaw+=c.spn*dt;c.spn*=Math.exp(-(c.slp>0?1.6:6)*dt);if(Math.abs(c.spn)<.02)c.spn=0}if(dm>.3&&crCar(c)&&Math.abs(vf)>4)c.yaw+=((c.lw||0)*-.16+((c.cu?.l||0)-(c.cu?.r||0))*.12+Math.sin(time*7)*.02*dm)*clamp(vf/14,-1,1)*dt;
  c.yaw-=inp.x*(back?-1:1)*T.turn*clamp(vf/6,-1,1)*(back?-1:1)*(c.gr?1:.45)*(1-Math.min(.4,Math.abs(vf)/62))*dt;fx=Math.sin(c.yaw);fz=Math.cos(c.yaw);if(c.gr){c.v.x=fx*vf+fz*vs;c.v.z=fz*vf-fx*vs}
@@ -5212,13 +5212,15 @@ dirSet=q=>{const st=q.st,at=st.at||[me.p.x,me.p.z,me.yaw],[X,Z]=st.fix?at:dSpot(
  D.sort((a,b)=>(a!=me.i)-(b!=me.i));if(G.length)D.forEach((k,i)=>put(k,i?1.05:-.95,i?-.25:0,i?-.16:.16));else D.forEach((k,i)=>put(k,D.length>1?(i?1.2:-1.2):0,0,D.length>1?(i?-.95:.95):0,'stand'));
  let hi=0;G.forEach((k,i)=>{const n=G.length,row=n>5?i%2:0,A=put(k,(i-(n-1)/2)*(n>5?1.25:1.9),D_HUM[k]?3.1:2.9+row*1.5,Math.PI-(i-(n-1)/2)*.16,i%3==1?'stand':'sit');if(D_HUM[k]){A.t='h';const o=A.o=mkM(A.x,A.z,undefined,{rb:D_HUM[k][0]});o.rbk=1;o.p.y=A.y+o.h[1];o.yaw=A.yw;o.m.position.copy(o.p);o.pn=0}else{const br=BRD[k];if(!br?.g){delete q.A[k];return}A.t='b';A.br=br;br.X=NaN;A.d={p:V(A.x,A.y,A.z),yaw:A.yw,v:V(),m:{visible:true,children:[]},sg:A.po=='sit'?1:null,gr:true,flop:0,swim:false};A.M={k,bk:0,say:0,nod:0,tilt:0}}});
  for(const d of dogs){const A=q.A[d.i];q['v'+d.i]=d.m.visible;if(A){A.t='m';A.d=d;d.hold=null;d.m.visible=true}else d.m.visible=d==me}
- q.hi=hemi.intensity;hemi.intensity*=1.4;q.hid=[];for(const o of props)if(o.m.visible&&Math.hypot(o.p.x-X,o.p.z-Z)<(o.k.car?o.h[2]+6.5:3.6)&&!st.keep&&!Object.values(q.A).some(A=>A.o==o)&&!OP.includes(o)){o.m.visible=false;q.hid.push(o)}for(const o of folk)if(!o.dead&&o.m.visible&&Math.hypot(o.p.x-X,o.p.z-Z)<5.5&&!Object.values(q.A).some(A=>A.o==o)){o.m.visible=false;q.hid.push(o)}for(const o of OP)if(o.m?.visible){o.m.visible=false;q.hid.push(o)}
+ q.hi=hemi.intensity;hemi.intensity*=1.6;q.hid=[];for(const o of props)if(o.m.visible&&Math.hypot(o.p.x-X,o.p.z-Z)<(o.k.car?o.h[2]+9.5:3.6)&&!st.keep&&!Object.values(q.A).some(A=>A.o==o)&&!OP.includes(o)){o.m.visible=false;q.hid.push(o)}for(const o of folk)if(!o.dead&&o.m.visible&&Math.hypot(o.p.x-X,o.p.z-Z)<5.5&&!Object.values(q.A).some(A=>A.o==o)){o.m.visible=false;q.hid.push(o)}for(const o of OP)if(o.m?.visible){o.m.visible=false;q.hid.push(o)}
+ // somebody who is only on television
+ q.tv_=[];for(const k of st.tv||[]){const A=q.A[k];if(!A)continue;A.po='stand';const m=mesh([['b','#4a3423',1.8,.92,1,0,.5,0],['b','#2b1d13',1.86,.06,1.04,0,.95,0],['c','#1b1410',.09,.1,.09,-.75,.04,.36],['c','#1b1410',.09,.1,.09,.75,.04,.36],['c','#1b1410',.09,.1,.09,-.75,.04,-.36],['c','#1b1410',.09,.1,.09,.75,.04,-.36],['b','#2b1d13',.16,1.12,1,-.82,1.52,0],['b','#2b1d13',.16,1.12,1,.82,1.52,0],['b','#4a3423',1.8,.14,1,0,2.12,0],['c','#d8b04a',.12,.06,.12,-.45,.6,.53,HP],['c','#d8b04a',.12,.06,.12,-.2,.6,.53,HP],['b','#1b1410',.7,.28,.03,.4,.6,.51],['c','#8d949a',.03,.9,.03,-.25,2.6,0,0,0,.4],['c','#8d949a',.03,.9,.03,.25,2.6,0,0,0,-.4]]),b=new THREE.Mesh(new THREE.PlaneGeometry(1.5,1.12),new THREE.ShaderMaterial({uniforms:{t:uT},vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 v;uniform float t;void main(){vec3 c=mix(vec3(.05,.16,.42),vec3(.35,.62,.95),v.y);c+=.06*sin(v.y*160.+t*9.);gl_FragColor=vec4(c,1.);}'})),g=new THREE.Mesh(new THREE.PlaneGeometry(1.5,1.12),new THREE.MeshBasicMaterial({color:0x9fd0ff,transparent:true,opacity:.12,depthWrite:false}));b.position.set(0,1.52,-.44);g.position.set(0,1.52,.47);m.add(b,g);m.position.set(A.x,A.y,A.z);m.rotation.y=A.yw;S.add(m);q.tv_.push(m)}
  st.on?.(q)},
-dirEnd=()=>{const q=drc_;if(!q)return;drc_=null;q.st.off?.(q);for(const o of q.hid||[])o.m.visible=true;if(q.hi)hemi.intensity=q.hi;muF=null;document.documentElement.classList.remove('dr');for(const k in q.A){const A=q.A[k];if(A.t=='h'){A.o.rbk=0;rmM(A.o)}else if(A.t=='b'){A.br.g.visible=false;A.br.X=NaN}}for(const d of dogs){if(d.sg&&d.sg.L.id>=210&&d.sg.L.id<230)sceneOff(d,1);const A=q.A[d.i];if(A&&(d==me||tog())){d.p.set(A.x,A.y,A.z);d.yaw=A.yw;d.v.set(0,0,0);d.gr=true;d.m.rotation.set(0,A.yw,0);d.m.position.copy(d.p)}else if(d!=me)d.m.visible=q['v'+d.i]}cam.fov=q.f0;cam.zoom=1;cam.updateProjectionMatrix();cy=me.yaw;look.set(me.p.x,me.p.y+1.4,me.p.z);dBlack(1,!0);requestAnimationFrame(()=>drc_||dBlack(0));if(navigator.webdriver)dBlack(0,!0)},
+dirEnd=()=>{const q=drc_;if(!q)return;drc_=null;q.st.off?.(q);for(const m of q.tv_||[])S.remove(m);for(const o of q.hid||[])o.m.visible=true;if(q.hi)hemi.intensity=q.hi;muF=null;document.documentElement.classList.remove('dr');for(const k in q.A){const A=q.A[k];if(A.t=='h'){A.o.rbk=0;rmM(A.o)}else if(A.t=='b'){A.br.g.visible=false;A.br.X=NaN}}for(const d of dogs){if(d.sg&&d.sg.L.id>=210&&d.sg.L.id<230)sceneOff(d,1);const A=q.A[d.i];if(A&&(d==me||tog())){d.p.set(A.x,A.y,A.z);d.yaw=A.yw;d.v.set(0,0,0);d.gr=true;d.m.rotation.set(0,A.yw,0);d.m.position.copy(d.p)}else if(d!=me)d.m.visible=q['v'+d.i]}cam.fov=q.f0;cam.zoom=1;cam.updateProjectionMatrix();cy=me.yaw;look.set(me.p.x,me.p.y+1.4,me.p.z);dBlack(1,!0);requestAnimationFrame(()=>drc_||dBlack(0));if(navigator.webdriver)dBlack(0,!0)},
 // people mumble. Only dogs are worth listening to
 mumble=(n,f)=>{if(!ac||ac.state!='running')return;const o=ac.createOscillator(),b=ac.createBiquadFilter(),g=ac.createGain(),t=ac.currentTime+.02;o.type='sawtooth';b.type='bandpass';b.Q.value=2.2;g.gain.value=0;let x=t;for(let i=0;i<n;i++){const l=rnd(.09,.2),p=f*rnd(.85,1.2)*(i==n-1?.82:1);o.frequency.setValueAtTime(p,x);o.frequency.linearRampToValueAtTime(p*rnd(.88,1.1),x+l);b.frequency.setValueAtTime(rnd(420,1100),x);b.frequency.linearRampToValueAtTime(rnd(420,1100),x+l);g.gain.setValueAtTime(.001,x);g.gain.linearRampToValueAtTime(.2,x+.025);g.gain.linearRampToValueAtTime(.001,x+l);x+=l+(Math.random()<.2?.12:.02)}o.connect(b).connect(g).connect(out);done_(o,b,g);o.start(t);o.stop(x+.05);return x-t},
 dirLine=()=>{const q=drc_,l=talking?.lines[talking.i];if(!q||q.wait||!l)return;const k=dKey(l[0]),A=k===null?null:q.A[k],mood=l[3]||'calm',txt=l[1];q.n++;q.t=0;q.k=k;q.mood=mood;q.len=clamp(.75+txt.length*.052,1.5,7.5);q.S_=[];q.ch=!!l[2];
- $('talk').querySelector('h2').textContent=dName(l[0]);$('talk').querySelector('h2').style.color=D_COL[k]||(D_HUM[k]?'#e9dfcf':'#ffd23f');
+ $('talk').querySelector('h2').textContent=dName(l[0])+(q.st.tv?.includes(l[0])?', on TV':'');$('talk').querySelector('h2').style.color=D_COL[k]||(D_HUM[k]?'#e9dfcf':'#ffd23f');
  if(D_HUM[k]){mumble(clamp(txt.length/7|0,2,16),(D_HUM[k][1])*135);q.S_=[[0,q.len*.8,'say']]}else if(k!==null){const v=k===0?'bog':k===1?'bon':k=='button'?'pearl':k;q.S_=dogTalk(v,{calm:'calm',happy:'happy',sad:'sad',angry:'angry',scared:'scared',ask:'ask',howl:'howl',sneaky:'sneaky',proud:'happy',shy:'sad',shock:'scared',laugh:'happy'}[mood]||'calm',Math.min(2.6,q.len*.6),.75)}
  if(A?.t=='b'){A.M.nod=mood=='happy'||mood=='proud'?.9:0;A.M.tilt=mood=='ask'||mood=='shy'?1.6:0}
  dirShot(l[4]?.cam)},
@@ -5238,6 +5240,7 @@ dirCam=dt=>{const q=drc_;if(!q)return;time+=dt;q.t+=dt;if(q.wait)return;const K=
   else{const o=A.o,c=o.fc;o.p.x=A.x;o.p.z=A.z;o.p.y=A.y+o.h[1];o.yaw=A.yw;manGait(o,dt,A.mv?A.mv[2]:0);o.m.position.x=A.x;o.m.position.z=A.z;if(T){const dn=Math.atan2((T.t=='h'?1.75:.95)-1.72,Math.hypot(T.x-A.x,T.z-A.z));o.H.rotation.set(-dn*.8,A.hy*.8,0)}c.b=(time*.6+A.seed)%3.4<.13?1:0;const w=on&&tk?.12+.42*Math.abs(Math.sin(q.t*11+Math.sin(q.t*3.1)*2)):0;c.oo=(c.oo||0)+(w-(c.oo||0))*Math.min(1,dt*18);o.fB.matrixWorld.makeTranslation(c.b,c.oo,on&&q.mood=='shock'?.8:0)}dHead(A)}
  q.st.step?.(dt,q);
  // the camera
+ if(q.st.tv?.includes(q.k)&&q.shot){q.shot.ty='close';q.shot.a=.1*q.side;q.shot.j=0}if(!q.st.keep)for(const o of props)if(o.k.car&&o.m.visible&&Math.hypot(o.p.x-q.X,o.p.z-q.Z)<14&&!K.some(A=>A.o==o)){o.m.visible=false;if(!q.hid.includes(o))q.hid.push(o)}
  const [P,L,C,T_]=dV,por=cam.aspect<1,sh=q.shot||{ty:'wide',j:0};let fov=por?46:36,dr=clamp(q.t/7,0,1);C.set(0,0,0);for(const A of K)C.add(A.h);C.divideScalar(K.length||1);if(!K.length)C.set(q.X,q.y+1.2,q.Z);
  if(sh.pos){P.set(...sh.pos);L.set(...sh.look)}
  else if((sh.ty=='close'||sh.ty=='ots'||sh.ty=='low')&&sp){const o=tg(sp),H=sp.h;if(o)T_.copy(o.h).sub(H);else T_.set(Math.sin(sp.yw),0,Math.cos(sp.yw));T_.y=0;T_.normalize();if(sh.ty=='ots'&&o){const r=H.distanceTo(o.h)+(por?2.7:2),b0=Math.atan2(T_.x,T_.z),a=b0+(sh.a??=dClr(K,sp,b0,r,-q.side*.42,[1,-1,1.35,-1.35,1.8,-1.8,2.4,-2.4],o));P.set(H.x+Math.sin(a)*r,Math.max(o.h.y,H.y)+.42,H.z+Math.cos(a)*r);L.copy(H);L.y-=por?.2:.05;fov=por?42:32}else{const r=(sp.t=='h'?1.75:sp.t=='b'?2.15:2)*(por?1.12:1)*(1-.07*dr),b0=Math.atan2(T_.x,T_.z),a=b0+(sh.a??=dClr(K,sp,b0,r,q.side*(.5+sh.j*.12),[1,-1,1.8,-1.8,2.5,-2.5,3.2,-3.2]));P.set(H.x+Math.sin(a)*r,H.y+(sh.ty=='low'?-.55:.06+sh.j*.1),H.z+Math.cos(a)*r);L.copy(H);L.y-=por?.13:.04}}
@@ -5266,8 +5269,8 @@ dRoad=p=>{const P={pts:p,l:[],tot:0};for(let i=0;i<p.length-1;i++){const l=Math.
 dAt=(P,s)=>{s=clamp(s,0,P.tot-.01);let i=0;while(i<P.l.length-1&&s>P.l[i])s-=P.l[i++];const a=P.pts[i],b=P.pts[i+1],k=s/P.l[i];return[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,Math.atan2(b[0]-a[0],b[1]-a[1])]},
 dDrive=(o,P,loop,dt)=>{o.s=(o.s||0)+o.sp*dt;const b=loop?pathAt(P,o.s):dAt(P,o.s);o.ox=(o.ox||0)*(1-dt*1.4);const k=Math.min(1,dt*7);o.p.x+=(b[0]+Math.cos(b[2])*o.ox-o.p.x)*k;o.p.z+=(b[1]-Math.sin(b[2])*o.ox-o.p.z)*k;o.yw_+=angd(o.yw_,b[2])*Math.min(1,dt*6);const fx=Math.sin(o.yw_)*1.6,fz=Math.cos(o.yw_)*1.6,a=floorAt(o.p.x+fx,o.p.z+fz,o.p.y+.6),c=floorAt(o.p.x-fx,o.p.z-fz,o.p.y+.6);o.p.y+=((a+c)/2+o.h[1]+.02-o.p.y)*Math.min(1,dt*14);E0.set(-Math.atan2(a-c,3.2),o.yw_,0,'YXZ');o.m.quaternion.setFromEuler(E0);E0.order='XYZ';o.m.position.copy(o.p);o.m.visible=true;if(o.wh)bodyMo(o,dt)},
 /* chase it down and ram it until it stops */
-mChase=(t,P,o={})=>{let v=null,far=0,last=0;return MD_(t,{...o,on(){v=dVan(...pathAt(P,o.s0||0),o.k,o.c);v.s=o.s0||0;v.sp=0;v.ram=1;v.gc=o.wait??2.2;far=0;last=0;v.ctl=(q,dt)=>{const d=distMe(q.p.x,q.p.z);v.gc-=dt;const w=v.gc>0?0:clamp(19-(d-16)*.32,7.5,o.top||18.5)*(1-Math.min(.45,(q.dm||0)*.26));q.sp+=clamp(w-q.sp,-22*dt,9*dt);dDrive(q,P,1,dt)};o.on?.(v)},off(){xO=null;dRm(v);v=null;o.off?.()},tgt:()=>v?[v.p.x,v.p.z]:null,at:()=>v?[v.p.x,v.p.z]:P.pts[0],
- step(dt){if(!v)return;const hp=o.hp||1.5,q=clamp((v.dm||0)/hp,0,1),d=distMe(v.p.x,v.p.z);xO=()=>`Ram the van! ${Math.round(q*100)}%`;if((v.dm||0)>last+.02){last=v.dm;v.sp*=.55;o.hit?.(q);if(!ride)0}if(q>=1){crSnd(16);shake=.6;return dDone()}far=d>150?far+dt:0;if(far>5)dFail('It got away! Try again')},auto(){v&&(v.dm=(v.dm||0)+.4)}})},
+mChase=(t,P,o={})=>{let v=null,far=0,last=0;const at_=q=>o.open?dAt(P,q):pathAt(P,q);return MD_(t,{...o,on(){v=dVan(...at_(o.s0||0),o.k,o.c);v.s=o.s0||0;v.sp=0;v.ram=1;v.gc=o.wait??2.2;far=0;last=0;v.ctl=(q,dt)=>{const d=distMe(q.p.x,q.p.z);v.gc-=dt;const w=v.gc>0?0:clamp(18.5-(d-12)*.5,6,o.top||18.5)*(1-Math.min(.45,(q.dm||0)*.26));q.sp+=clamp(w-q.sp,-22*dt,9*dt);dDrive(q,P,!o.open,dt)};o.on?.(v)},off(){xO=null;if(ride)ride.hero=0;dRm(v);v=null;o.off?.()},tgt:()=>v?[v.p.x,v.p.z]:null,at:()=>v?[v.p.x,v.p.z]:P.pts[0],
+ step(dt){if(!v)return;if(ride)ride.hero=1;const hp=o.hp||1.5,q=clamp((v.dm||0)/hp,0,1),d=distMe(v.p.x,v.p.z);if(ride&&d<v.h[2]+ride.h[2]+.6){v.dm=(v.dm||0)+dt*.055;last=v.dm}xO=()=>`Ram the ${o.k?'truck':'van'}! ${Math.round(q*100)}%`;if((v.dm||0)>last+.02){last=v.dm;v.sp*=.55;o.hit?.(q);if(!ride)0}if(q>=1){crSnd(16);shake=.6;return dDone()}far=d>150?far+dt:0;if(far>5||o.open&&v.s>P.tot-6)dFail('It got away! Try again')},auto(){v&&(v.dm=(v.dm||0)+.4)}})},
 /* follow it without being seen */
 mTail=(t,P,o={})=>{let v=null,lo=0,cl=0;return MD_(t,{...o,on(){const a=dAt(P,o.s0||0);v=dVan(...a,o.k,o.c);v.s=o.s0||0;v.gc=o.wait??2.5;lo=cl=0;v.ctl=(q,dt)=>{v.gc-=dt;const b=dAt(P,v.s+14)[2],w=v.gc>0?0:(o.sp||10.5)*(Math.abs(angd(q.yw_,b))>.5?.55:1);q.sp+=clamp(w-q.sp,-16*dt,6*dt);dDrive(q,P,0,dt)};o.on?.(v)},off(){xO=null;dRm(v);v=null;o.off?.()},tgt:()=>v?[v.p.x,v.p.z]:null,at:()=>v?[v.p.x,v.p.z]:P.pts[0],
  step(dt){if(!v)return;const d=distMe(v.p.x,v.p.z);cl=Math.max(0,cl+(d<11?dt:-dt*.7));lo=Math.max(0,lo+(d>78?dt:-dt));xO=()=>d<14?'Too close! Back off':d>62?'You are losing it! Faster':'Stay behind the van';if((v.dm||0)>.05&&d>12)crFix(v);if(cl>2.4||(v.dm||0)>.05)return dFail('They saw you! Try again');if(lo>7)return dFail('You lost the van. Try again');if(v.s>=P.tot-2)return dDone()},auto(){v&&(v.s+=60)}})},
@@ -5278,8 +5281,8 @@ dGoon=(x,z,rb,hp=2)=>{const [X,Z]=dFree(x,z,.8),o=mkM(X,Z,undefined,{rb});o.rbk=
   if(ride&&d<14){const a=Math.atan2(q.p.x-me.p.x,q.p.z-me.p.z);walk(q,q.p.x+Math.sin(a)*6,q.p.z+Math.cos(a)*6,5,dt);manGait(q,dt,5);return}
   const sp=d>2?(d>7?5.6:4.2):0;if(sp)walk(q,me.p.x,me.p.z,sp,dt);else q.yaw+=angd(q.yaw,Math.atan2(me.p.x-q.p.x,me.p.z-q.p.z))*Math.min(1,dt*8);manGait(q,dt,sp);
   if(d<1.9&&q.at_<0&&me.flop<=0&&me.bonk<=0&&Math.abs(me.p.y-q.p.y)<1.8){q.at_=rnd(2.2,3.4);const a=Math.atan2(me.p.x-q.p.x,me.p.z-q.p.z);flop(me,1);me.v.set(Math.sin(a)*9,6,Math.cos(a)*9);me.gr=false;sfx.bonk();pop('Caught by the tail!')}};return o},
-mGoons=(t,x,z,n,rb,o={})=>{let G=[],n0=n;return MD_(t,{...o,at:[x,z],on(){G=[];for(let i=0;i<n;i++){const a=i/n*6.28;G.push(dGoon(x+Math.sin(a)*6,z+Math.cos(a)*6,rb[i%rb.length],o.hp||2))}o.on?.()},off(){xO=null;for(const g of G){g.rbk=0;rmM(g)}G=[];o.off?.()},tgt(){const g=G.filter(g=>!g.dead&&g.hp>0).sort((a,b)=>a.p.distanceToSquared(me.p)-b.p.distanceToSquared(me.p))[0];return g?[g.p.x,g.p.z]:[x,z]},
- step(dt){const l=G.filter(g=>g.hp>0).length;xO=()=>l==1?'One left!':`Bonk them! ${l} left`;for(let i=0;i<G.length;i++)for(let j=i+1;j<G.length;j++){const a=G[i],b=G[j],dx=a.p.x-b.p.x,dz=a.p.z-b.p.z,d=Math.hypot(dx,dz);if(d<1.3&&d>.01&&a.st=='ctl'&&b.st=='ctl'){a.p.x+=dx/d*dt*2;a.p.z+=dz/d*dt*2;b.p.x-=dx/d*dt*2;b.p.z-=dz/d*dt*2}}const h=pal();if(tog()&&!h.sg&&frV()>=60){h.gT=(h.gT||3)-dt;if(h.gT<0){h.gT=4.5;const g=G.filter(g=>g.hp>0&&g.st=='ctl').sort((a,b)=>a.p.distanceToSquared(h.p)-b.p.distanceToSquared(h.p))[0];if(g&&g.p.distanceTo(h.p)<14){dir.set(g.p.x-h.p.x,0,g.p.z-h.p.z).normalize();launch(g,dir,11,5);sfx.bark(h.i,.8,1);pop(nm(h.i)+' bonks one!')}}}if(!l)dDone()},auto(){const g=G.find(g=>g.hp>0);if(g){g.cd=0;dir.set(1,0,0);launch(g,dir,8,4)}}})},
+mGoons=(t,x,z,n,rb,o={})=>{let G=[],n0=n,wt=0,hw=0,bn=0,hp_=[0,0];return MD_(t,{...o,at:[x,z],on(){G=[];wt=o.wh||0;hw=0;for(let i=0;i<n;i++){const a=i/n*6.28;G.push(dGoon(x+Math.sin(a)*6,z+Math.cos(a)*6,rb[i%rb.length],o.hp||2))}o.on?.()},off(){xO=null;for(const g of G){g.rbk=0;rmM(g)}G=[];o.off?.()},tgt(){const g=G.filter(g=>!g.dead&&g.hp>0).sort((a,b)=>a.p.distanceToSquared(me.p)-b.p.distanceToSquared(me.p))[0];return g?[g.p.x,g.p.z]:[x,z]},
+ step(dt){const l=G.filter(g=>g.hp>0).length;xO=()=>l==1?'One left!':`Bonk them! ${l} left`;for(let i=0;i<G.length;i++)for(let j=i+1;j<G.length;j++){const a=G[i],b=G[j],dx=a.p.x-b.p.x,dz=a.p.z-b.p.z,d=Math.hypot(dx,dz);if(d<1.3&&d>.01&&a.st=='ctl'&&b.st=='ctl'){a.p.x+=dx/d*dt*2;a.p.z+=dz/d*dt*2;b.p.x-=dx/d*dt*2;b.p.z-=dz/d*dt*2}}const h=pal();if(tog()&&!h.sg&&frV()>=60){h.gT=(h.gT||3)-dt;if(h.gT<0){h.gT=4.5;const g=G.filter(g=>g.hp>0&&g.st=='ctl').sort((a,b)=>a.p.distanceToSquared(h.p)-b.p.distanceToSquared(h.p))[0];if(g&&g.p.distanceTo(h.p)<14){dir.set(g.p.x-h.p.x,0,g.p.z-h.p.z).normalize();launch(g,dir,11,5);sfx.bark(h.i,.8,1);pop(nm(h.i)+' bonks one!')}}}if(o.wh&&l){wt-=dt;if(wt<0){wt=o.wh;hw=3;bn=barkN;hp_=[me.p.x,me.p.z];dWhis();pop('Bark!')}if(hw>0){hw-=dt;xO=()=>'The whistle! BARK to shake it off!';if(barkN!=bn){hw=0;pop('Shook it off!');sfx.ding()}else if(!ride){me.p.x=hp_[0];me.p.z=hp_[1];me.v.x=me.v.z=0;me.bonk=0}}}if(!l)dDone()},auto(){const g=G.find(g=>g.hp>0);if(g){g.cd=0;dir.set(1,0,0);launch(g,dir,8,4)}}})},
 /* sneak: people walk their rounds and look ahead. Stay out of the light */
 dCone=(()=>{let g;return()=>{if(!g){const p=[0,0,0],n=16,a=.56,L=11;for(let i=0;i<=n;i++){const q=-a+2*a*i/n;p.push(Math.sin(q)*L,0,Math.cos(q)*L)}const I=[];for(let i=1;i<=n;i++)I.push(0,i,i+1);g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setIndex(I)}const m=new THREE.Mesh(g,new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,uniforms:{c:{value:new THREE.Color('#ffd23f')}},vertexShader:'varying float d;void main(){d=length(position)/11.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform vec3 c;varying float d;void main(){gl_FragColor=vec4(c,(1.-d*d)*.34+.05);}'}));m.renderOrder=3;S.add(m);return m}})(),
 mSneak=(t,gu,go,o={})=>{let G=[],i=0,see=0;return MD_(t,{...o,at:go[0],on(){i=0;see=0;G=gu.map(q=>{const p=q.p.map(a=>dFree(a[0],a[1],.7)),r=mkM(...p[0],undefined,{rb:q.rb});r.rbk=1;rbEnsure(q.rb).then(P=>r.dead||rbPut(r,P)).catch(()=>{});r.pp=p;r.pi=0;r.wt=0;r.cn=dCone();r.ko=0;r.onbonk=()=>{r.ko=9;add(120,'Lights out!')};r.ctl=(a,dt)=>{a.cd-=dt;if(a.ko>0){a.ko-=dt;a.pn=1;manGait(a,dt,0);a.H.rotation.x=.6;return}a.pn=0;const b=a.pp[a.pi],d=Math.hypot(b[0]-a.p.x,b[1]-a.p.z);if(see>.02&&a.sw){a.yaw+=angd(a.yaw,Math.atan2(me.p.x-a.p.x,me.p.z-a.p.z))*Math.min(1,dt*4);manGait(a,dt,0);return}if(a.wt>0){a.wt-=dt;a.yaw+=Math.sin(time*1.1+a.ph)*dt*.9;manGait(a,dt,0)}else if(d<.5||a.pp.length<2){a.pi=(a.pi+1)%a.pp.length;a.wt=rnd(1.2,2.6)}else{walk(a,b[0],b[1],1.9,dt);manGait(a,dt,1.9)}};return r});o.on?.()},
@@ -5459,6 +5462,206 @@ mSneak('Sneak in behind the television tower',[{rb:'security_male_01',p:[[700,-7
 const CHT_=10;
 // the end of what is finished so far
 const dMore=()=>{fS('wait',1);note('To be continued. The next chapter is coming soon!')};
+
+/* ================= Dognapped, part 4: more kinds of missions ================= */
+const dWhis=()=>{tone(3300,3700,.5,'sine',.07);tone(3700,3300,.6,'sine',.06,.5);tone(6600,7200,.8,'sine',.018)},
+D_ACT={bark:['BARK',()=>barkN],jump:['JUMP',()=>!me.gr&&me.v.y>1.5?1:0],flop:['FLOP',()=>me.flop>0?1:0],bonk:['BONK',()=>me.bonk>0?1:0],zoom:['ZOOM',()=>me.zo&&me.v.lengthSq()>40?1:0]},
+/* copy the moves: do what the judge calls out before the time is up */
+mShow=(t,x,z,L,o={})=>{let i=0,tm=0,ps=0,mi=0,st=0,wk=0;const T=()=>Math.max(1.7,3.4-i*.16);return MD_(t,{...o,at:[x,z],on(){i=mi=st=0;ps=2.5;wk=0;o.on?.()},off(){xO=null;o.off?.()},tgt:()=>[x,z],step(dt){const D=Math.hypot(me.p.x-x,me.p.z-z);if(!st){xO=()=>'Go onto the stage';if(D<4){st=1;ps=1.6;pop('Get ready!')}return}if(D>13){xO=()=>'Back onto the stage!';return}
+  if(ps>0){ps-=dt;xO=()=>`Copy the moves! ${i} of ${L.length}`;if(ps<=0&&i<L.length){tm=T();st=D_ACT[L[i]][1]()+1;pop(D_ACT[L[i]][0]+'!');tone(660,660,.09,'triangle',.2)}return}
+  const A=D_ACT[L[i]];tm-=dt;xO=()=>`${A[0]}!  ${Math.max(0,tm).toFixed(1)} s`;const v=A[1]();if(v+1>st&&v||wk){wk=0;i++;sfx.ding();add(80,['Lovely!','Bravo!','Perfect!','Wow!'][i%4]);burst(tmp.copy(me.p).setY(me.p.y+1.4),['#ffd23f','#fff','#ff8fbb'],14,5,.12,6);if(i>=L.length)return dDone();ps=.75}else if(tm<=0){mi++;sfx.bonk();pop('Too slow!');if(mi>3)return dFail('The audience is yawning. Try again');ps=1}},auto(){me.p.set(x,floorAt(x,z,land(x,z)+1),z);if(st&&ps<=0)wk=1}})},
+/* find things that are lying around, in any order */
+mGet=(t,pts,o={})=>{let I=[];return MD_(t,{...o,at:pts[0],go_:pts,n:1,on(){I=pts.map(p=>{const [x,z]=dFree(p[0],p[1],.4),m=mesh(o.mesh||[['b','#fff6dc',.5,.62,.04,0,0,0],['b','#8b6a4a',.4,.42,.05,0,.05,.005]]);m.position.set(x,floorAt(x,z,p[2]??land(x,z)+1)+1,z);const g=new THREE.Mesh(disc_0,glow('#ffd23f',1));g.scale.set(2.6,1,2.6);g.position.y=-.9;m.add(g);S.add(m);return{x,z,m,on:1}});o.on?.()},off(){xO=null;for(const q of I)S.remove(q.m);I=[];o.off?.()},tgt(){let b=null,bd=1e9;const m=(ride||me).p;for(const q of I){const d=Math.hypot(q.x-m.x,q.z-m.z);if(q.on&&d<bd){bd=d;b=[q.x,q.z]}}return b},
+ step(dt){const l=I.filter(q=>q.on).length;xO=()=>`${t}. ${pts.length-l} of ${pts.length}`;for(const q of I){if(!q.on)continue;q.m.rotation.y+=dt*1.6;const y=q.m.position.y;if(Math.hypot(q.x-me.p.x,q.z-me.p.z)<2.2&&Math.abs(me.p.y-y+1)<3.5&&!ride){q.on=0;q.m.visible=false;sfx.ding();burst(q.m.position,['#ffd23f','#fff'],16,5,.12,6);const n=pts.length-l;o.got?.[n]&&note(o.got[n]);add(60,'Found one!');if(l==1)return dDone()}}},auto(){const q=I.find(q=>q.on);if(q){if(ride)leave();me.p.set(q.x,q.m.position.y-1,q.z)}}})},
+/* walk beside somebody. They talk on the way, and wait if you fall behind */
+mWalk=(t,k,pts,say,o={})=>{let A=null,P=null,si=0,d=null,wt=0;return MD_(t,{...o,at:pts[0],go_:pts,on(){si=0;P=dRoad(pts);A=null;const go=b=>{if(cur()?.t!=t||!b?.g)return;if(mt_)mtGone();const [x,z,y]=dAt(P,0);b.X=NaN;d={p:V(x,floorAt(x,z,land(x,z)+1),z),yaw:y,v:V(),m:{visible:true,children:[]},sg:null,gr:true,flop:0,swim:false};A={b,s:0,M:{k,bk:0,say:0,nod:0,tilt:0}}};brGet(k).then(go).catch(()=>{A={b:null,s:0,M:{}};d={p:V(pts[0][0],0,pts[0][1])}});o.on?.()},off(){xO=null;if(A?.b){A.b.g.visible=false;A.b.X=NaN}A=null;o.off?.()},tgt:()=>d&&A?[d.p.x,d.p.z]:pts[0],
+ step(dt){if(!A)return;const D=distMe(d.p.x,d.p.z),go=D<9;xO=()=>go?t:`Wait for ${dName(o.nm||k[0].toUpperCase()+k.slice(1))}! You are too far away`;if(go)A.s+=(o.sp||3.1)*dt;const [x,z,y]=dAt(P,A.s);d.p.x+=(x-d.p.x)*Math.min(1,dt*8);d.p.z+=(z-d.p.z)*Math.min(1,dt*8);d.p.y=floorAt(d.p.x,d.p.z,d.p.y+.8);d.yaw+=angd(d.yaw,go?y:Math.atan2(me.p.x-d.p.x,me.p.z-d.p.z))*Math.min(1,dt*5);d.sg=go?null:1;A.M.bk=Math.max(0,(A.M.bk||0)-dt);A.M.say=Math.max(0,(A.M.say||0)-dt);if(A.b)brStep(A.b,d,A.M,dt);
+  const u=A.s/P.tot;if(si<say.length&&u>=(si+.35)/say.length){const l=say[si++];note((l[0]=='M'?nm(me.i):l[0]=='P'?nm(pal().i):l[0])+': '+l[1]);const w=l[0]=='M'?me.i:l[0]=='P'?pal().i:D_WHO[l[0]]||k;if(w==k||typeof w!='number')A.M.say=1.4;dogTalk(w===0?'bog':w===1?'bon':w=='button'?'pearl':w,l[2]||'calm',1.1,.6)}if(A.s>=P.tot-1)dDone()},auto(){if(A){A.s+=P.tot/6;me.p.set(d.p.x+1.5,d.p.y,d.p.z)}}})},
+// the part of a long road between two places
+dHw=(i,a,b)=>{const L=HWY[i],n=p=>{let b_=0,m=1e9;L.forEach((q,k)=>{const d=Math.hypot(q[0]-p[0],q[1]-p[1]);if(d<m){m=d;b_=k}});return b_},x=n(a),y=n(b),s=L.slice(Math.min(x,y),Math.max(x,y)+1).map(p=>[p[0],p[1]]);return dRoad(x<y?s:s.reverse())},
+dWx=(w,f)=>({on(){wx=w;wT_=400;f?.()},off(){wx='clear';wT_=80}});
+/* ================= the story goes on ================= */
+STORY.push(
+/* ---------------- Chapter 3 ---------------- */
+mGo('Go to the big audition',682,-74,6,{ch:'Chapter 3: The loneliest star',from:[660,-50,2.4],st:{mus:'town'},
+ pre:()=>DS(`
+ @two
+ M|sneaky: So the plan is: we win a talent show, and then we look around backstage.
+ P|ask: Do we have a talent?
+ M|proud: I can eat a whole sausage without chewing.
+ P|calm: That is not a talent. That is a warning.`),
+ post:()=>DS(`
+ @wide
+ Stage hand: Names? Right. Two dogs, no owner, one of you is drooling. Perfect. Television loves drool.
+ M|proud: That is me. I am the drool.
+ Judge: Silence on the set! I have seen nine hundred dogs today. I have liked none of them.
+ P|scared: He looks fun.
+ Judge: You will do what I say, when I say it. If you are slow, you go home. If you are PERFECT, you meet Miss Primrose.
+ ?0`,[['Bow politely to the judge',3,'Judge: Hm! Manners! That is new.',()=>fS('manners')],['Sniff his shoe',2,`Judge: Did that dog just ... never mind. Places, everybody!
+  P|laugh: What did it smell like?
+  M|calm: Nine hundred sad dogs.`],['Yawn in his face',1,'Judge: I beg your PARDON?']])}),
+mShow('Copy the moves on stage',690,-78,['bark','jump','bark','flop','bonk','jump','bark','bonk','jump','flop','bark','bonk'],{stP:{mus:'town'},st:{mus:'town'},
+ post:()=>DS(`
+ @wide
+ Judge: That was ... I am ... somebody bring me a handkerchief. TEN! Ten out of ten!
+ Miss Primrose: Marvellous! Oh, simply marvellous! We have a winner!
+ M|happy: We WON something! We never win anything!
+ Miss Primrose: But only ONE of you can wear the golden ribbon, my darlings. Television rules.
+ P|shy: Oh.
+ ?0`,[['Give the ribbon to your friend',9,`P|shock: Me? But you did the big jump.
+  M|calm: You did the big everything.
+  P|happy: I am going to wear this in the BATH.`,()=>fS('ribbon','pal')],['Bite the ribbon in half',7,`Miss Primrose: My RIBBON!
+  P|laugh: Now it is a very small ribbon for each of us.
+  M|proud: Fixed it.`,()=>fS('ribbon','half')],['Keep it. You earned it',-9,`P|sad: Sure. It looks nice on you.
+  M|proud: I know!
+  P|sad: ... Right.`,()=>fS('ribbon','me')]])}),
+mGet("Find Button's lost photos",[[707,-60],[664,-92],[640,-60],[600,-34],[572,-58]],{stP:{mus:'sad'},st:{mus:'mystery'},got:['A tiny puppy in a basket','The same puppy, in a hat','Two puppies! Who is the other one?','Somebody was cut out of this one','"To Button. From P."'],
+ pre:()=>DS(`
+ @close
+ Button|scared: Psst. Down here. Do not look at me. Pretend I am a cushion.
+ M|sneaky: The cushion is talking.
+ Button|sad: The wind took my photos. All of them. They flew out of the dressing room window. If Miss finds out I kept them, she will throw them away.
+ P|ask: Why would she do that?
+ Button|sad: She says a star does not need a yesterday.`),
+ post:()=>DS(`
+ Button|happy: You found them! You found every single one!
+ M|ask: Who is the other puppy? The one somebody cut out?
+ Button|sad: ... My big sister. We were in the same basket. Then a lady with a big car came, and she only wanted one.
+ P|sad: She only took YOU?
+ Button|sad: I have been famous ever since. I have four beds. I have a chef. I have never had anybody to play with.
+ ?0`,[['We will play with you',7,`Button|shock: You would? Even if you are very busy?
+  M|happy: We are dogs. Playing is the job.`,()=>fS('kind',(fl('kind')||0)+1)],['What is your sister called?',4,`Button|shy: I was too small to remember. It started with a P. It sounded like something shiny.
+  P|sneaky: Something shiny. Hm.`,()=>fS('sister')],['Four beds? That sounds great',0,'Button|sad: Everybody says that.']])}),
+mWalk('Walk with Button',"button",[[572,-58],[572,-40],[596,-40],[620,-34],[640,-24],[652,-6],[640,12],[618,14]],[
+ ['Button','I am not allowed outside. This is very exciting.','happy'],['M','You have never been OUTSIDE?','shock'],['Button','I have seen a painting of it.','shy'],['Button','What is that smell?','ask'],['P','Bins. Isn\'t it wonderful?','happy'],['Button','If I run, does anybody clap?','ask'],['M','No. You just run. That is the good part.','calm'],['Button','... I would like to try that some day.','sad']],{from:[570,-56,0],nm:'Button',stP:{mus:'calm'},st:{mus:'calm'},
+ post:()=>DS(`
+ @wide
+ Button|happy: That was the best walk of my whole life. It was also the only one.
+ P|calm: Button. Do you know where the missing dogs are?
+ Button|scared: ...
+ Button|sad: There is a room under the tower. The door has a picture of a bone on it. I am not allowed in. I hear barking sometimes. Then I hear the whistle, and it goes quiet.
+ M|angry: Thank you. You are very brave.
+ Button|sad: No, I am not. If I was brave, I would have said it the first time.
+ ?0`,[['Being late is still being brave',6,`Button|shy: Is that true?
+  M|calm: I am late to everything. So yes.`,()=>fS('kind',(fl('kind')||0)+1)],['Come with us. Leave this place',3,`Button|scared: I can not. She would be so angry. Go. Please go.`,()=>fS('asked')],['Why did you wait so long?',-2,'Button|sad: I am sorry. I am so sorry.']])}),
+mSneak('Sneak into the room under the tower',[{rb:'security_male_01',p:[[690,-60],[712,-60]]},{rb:'security_female_01',p:[[676,-78],[676,-96]]},{rb:'male_adult_17',p:[[700,-96],[718,-84]]},{rb:'business_male_04',p:[[704,-74],[690,-82]]}],[[681,-63],[682,-88],[700,-88],[714,-94]],{from:[660,-46,2.2],r:3.2,say:['Get past the gate','Hide behind the bins','Cross the car park','Find the door with the bone'],st:{mus:'mystery'},stP:{mus:'mystery'},
+ post:()=>DS(`
+ @wide
+ M|shock: Empty. Beds. Bowls. Name tags. Look at all these name tags.
+ P|sad: Luna. ${gone_dog()}. Duke. And ... forty more. FORTY.
+ M|sneaky: There is a map. The desert has a big red paw on it. "Phase two. Move them at night."
+ P|ask: Phase two of WHAT?
+ M|sneaky: Somebody drew little hearts all around the edge. In crayon.
+ P|ask: What kind of dognapper draws hearts?
+ Stage hand: HEY! What are you two doing down here?
+ M|scared: ... Looking for the toilet?`)}),
+mGoons('Fight your way out',690,-78,6,['security_male_01','male_adult_17','security_female_01','male_adult_18','construction_male_02'],{from:[694,-84,0],wh:11,hp:3,st:{mus:'boss'},stP:{mus:'mystery'},
+ post:()=>DS(`
+ @wide
+ M|laugh: The whistle does not work if you BARK! Did you see that? You just have to be louder!
+ P|happy: I have trained for this my entire life.
+ Miss Primrose: What is all this noise? Oh! My poor guards!
+ P|angry: Forty name tags, Miss Primrose. FORTY.
+ Miss Primrose: I ... I do not know what you mean. That room has been locked for years. I have not even got the key!
+ M|sneaky: She looks really scared.
+ P|sneaky: She is an actress. That is her actual job.
+ ?0`,[['She is lying. Growl at her',2,`Miss Primrose: Security! SECURITY!
+  M|scared: Time to go!`,()=>fS('prim','bad')],['Maybe she really does not know',4,`P|ask: You believe her?
+  M|calm: She smells of lavender and being confused. Not of lying.
+  P|sneaky: Then who has the key?`,()=>fS('prim','good')]])}),
+mRun('Get out of the city! Drive to the west',[[560,-40],[470,-40],[360,-14],[262,11],[180,11]],85,{r:11,from:[668,-46,-1.571],car:['suvx',664,-42,-1.571],say:['To the bridge road','Over the bridge','Keep going','Through downtown','To the edge of town'],st:{mus:'chase'},stP:{mus:'mystery'},
+ pre:()=>DS(`
+ P|scared: They are calling the police! They are calling the police on US!
+ M|angry: Then we drive. The desert. The map said the desert.
+ P|ask: Whose car is this?
+ M|happy: Ours, for the next ten minutes.`),
+ post:()=>DS(`
+ Pixel|happy: I hear you! I am on the radio! I looked at your map. That red paw is an old army base. Area K9. It has been shut for thirty years.
+ M|calm: Not any more.
+ Pixel|scared: There is something else. Whoever sends the orders signs every message with the same thing. A little drawing. A button.
+ P|ask: Like ... push the button?
+ Pixel|shy: Maybe. That must be it. It is probably a code.
+ M|sneaky: Hm.
+ P|ask: What?
+ M|calm: Nothing. It is a long drive. You sleep. I will watch the road.
+ ?0`,[['Share your blanket',7,`P|happy: You are warm.
+  M|calm: You are heavy.
+  P|happy: Good night.`],['Turn the radio up',3,'P|laugh: You know every word of this song? EVERY word?'],['Drive in silence',-2,'P|sad: ... Okay then.']])}),
+/* ---------------- Chapter 4 ---------------- */
+mGo('Reach Dusty Paws',-608,66,7,{ch:'Chapter 4: Bones in the sand',from:[-560,60,-1.571],st:{mus:'desert'},stP:{mus:'desert'},
+ post:()=>DS(`
+ @wide
+ Park ranger: Well, well. City dogs. You lost, or just silly?
+ P|proud: A bit of both, sir.
+ M|calm: We are looking for our friends. Forty of them.
+ Park ranger: Hm. White trucks come through here at night. No lights. I hear howling, far out in the sand. Then nothing.
+ M|shock: HOWLING? That is Luna! That is our Luna!
+ Park ranger: There is a trail behind the old mine. But listen to me. When the wind turns, you find a roof. The storm out here eats dogs.
+ ?0`,[['We are not scared of wind',0,`Park ranger: That is what the last ones said.
+  P|scared: What happened to the last ones?
+  Park ranger: They got sandy.`],['Thank you. We will be careful',4,'Park ranger: Good. Take water. Take more water. Now take some more.',()=>fS('water')]])}),
+mSniff('Follow the howl into the desert',[[-618,90],[-600,112],[-573,132],[-560,160],[-572,196],[-596,226],[-600,262]],'#ffcf7a',{stP:{mus:'mystery'},say:{2:'Marshmallows! It is really her',4:'Truck oil. And a lot of dogs',6:'It is very fresh now'},
+ post:()=>DS(`
+ @low
+ M|sad: The smell just ... stops.
+ P|calm: Look. Paw prints. Lots of them. All in a line, like they were marching.
+ M|scared: Dogs do not walk in a line. Nobody walks in a line.
+ P|scared: Um. What is that big brown wall over there?
+ M|scared: That is not a wall. That is the STORM. RUN!`)}),
+mRun('Outrun the sandstorm! Get to shelter',[[-590,300],[-560,262],[-552,214],[-546,150],[-532,92],[-566,66],[-604,70]],50,{r:6,...dWx('storm'),say:['Round the big rock','Keep running','Do not stop','Almost there','The road!','Into town','Under the roof'],st:{mus:'chase'},stP:{mus:'calm'},fail:'The sand got you! Try again',
+ post:()=>DS(`
+ @two
+ M|calm: Are you alright?
+ P|sad: I have sand in places I did not know I had.
+ M|laugh: You look like a biscuit.
+ P|sad: Do you think they are okay? In there? In the dark?
+ ?0`,[['Tell your friend about the first day you met',9,`M|calm: You were hiding under a bench. You had a sock on your head.
+  P|laugh: It was a HAT.
+  M|calm: You gave me half of a chip. The big half. I decided right there.
+  P|sad: Decided what?
+  M|calm: That I would never let anybody take you.`,()=>fS('sock')],['Say you will get them out',5,'P|calm: I know. You always say it like it is already done.'],['Say you do not know',-3,'P|sad: You could have just lied a little.']])}),
+mSneak('Sneak into Area K9',[{rb:'security_male_01',p:[[-790,-34],[-764,-34]]},{rb:'construction_male_05',p:[[-800,-60],[-800,-78]]},{rb:'security_female_01',p:[[-776,-74],[-758,-74]]},{rb:'construction_male_02',p:[[-770,-50],[-790,-52]]}],[[-762,-46],[-786,-60],[-799,-67],[-772,-84]],{from:[-752,-20,2.6],r:3.4,say:['Through the hole in the fence','Behind the water tanks','Listen at the big door','The cages are at the back'],st:{mus:'mystery'},stP:{mus:'sad'},
+ post:()=>DS(`
+ @low
+ Duke|sad: ... Is that you? Or am I dreaming again?
+ M|shock: DUKE!
+ P|sad: Oh, Duke. You are so thin.
+ Duke|calm: I followed the van. I ran for a whole night. Then somebody blew a whistle, and I sat down. I have never been so ashamed.
+ M|angry: You ran for a whole NIGHT. Nobody in the world would be ashamed of that.
+ Duke|calm: Get me out of this thing.`)}),
+mCage('Break Duke out',-772,-84,0,{stP:{mus:'calm'},
+ post:()=>DS(`
+ @wide
+ Duke|happy: Free. FREE! Ha! I am going to sleep for a week. After we bite somebody.
+ P|ask: Where are the others? Where is Luna?
+ Duke|sad: They moved them. One hour ago. She was talking to them all night, you know. She told them stories, so the small ones would stop crying.
+ M|sad: That is so Luna.
+ Duke|sneaky: And I heard the boss. On the radio. I expected a big, deep voice.
+ M|ask: And?
+ Duke|calm: It was a tiny voice. Very tiny. It said: "Please be gentle with them. They are my friends."
+ P|shock: Friends?
+ ?0`,[['That does not make any sense',2,'Duke|calm: Nothing here does. The food was excellent, too. I do not like it.'],['Hug Duke',7,`Duke|shy: There is a lot of dust in the air today.
+  P|happy: So much dust.`,()=>fS('duke',(fl('duke')||0)+1)]])}),
+mGoons('Ambush! Protect Duke',-780,-60,8,['construction_male_05','security_male_01','construction_female_01','construction_male_02','security_female_01','male_adult_18'],{from:[-776,-74,0],wh:10,hp:3,st:{mus:'boss'},stP:{mus:'chase'},
+ post:()=>DS(`
+ Duke|proud: Hm! You two have learned something.
+ M|happy: We learned to be LOUD.
+ Duke|angry: There! The last truck! It is leaving by the mountain road!
+ P|angry: Not this time.`)}),
+mChase('Stop the last truck',dHw(2,[-832,-150],[-150,-478]),{open:1,s0:24,k:'cargotruck',c:undefined,hp:1.4,top:17,wait:3.5,from:[-822,-118,Math.PI],car:['rally',-826,-122,Math.PI],st:{mus:'chase'},stP:{mus:'mystery',tv:['Miss Primrose']},
+ post:()=>DS(`
+ @wide
+ M|angry: Open the back! OPEN IT!
+ P|shock: It is ... empty.
+ Duke|angry: No dogs. Only a television.
+ M|ask: Why is there a TELEVISION in a truck?
+ Miss Primrose: Good evening, Good Boys and Good Girls! Breaking news! These two dogs have attacked our lovely animal rescue truck!
+ P|shock: That is US. We are on the news. They FILMED us!
+ Miss Primrose: If you see them, call this number. They are dangerous. They are ... wait. Who wrote this? This is not my script.
+ M|scared: She stopped. She looks frightened. Somebody is standing behind the camera.
+ P|scared: Everybody is going to think WE are the dognappers.
+ Duke|calm: Then you have one night to find the real one.
+ ?0`,[['We go home and hide',2,'P|sad: I just want my own bed.'],['We never hide',4,'P|proud: Heads up. Tails up. Let them look.']])}));
 
 /* ================= photo mode ================= */
 let dl_=null;try{window.cloudSave?.use?.('downloads')?.then(d=>dl_=d,()=>{})}catch(e){}
