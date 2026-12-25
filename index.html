@@ -29,6 +29,9 @@ html.dr #talk .ft{position:fixed;top:calc(7vh + 4px);right:14px;bottom:auto;padd
 html.dr #talkO:not([hidden]){display:grid;gap:8px;width:100%;margin-top:12px}html.dr #talkO button{min-height:50px;border-radius:14px;background:#f6efe2;color:#1b1407;font:700 17px/1.2 Barlow,system-ui,sans-serif;padding:8px 14px}
 html:not(.land) #frB{top:206px;left:18px;width:200px;transform:translate(0,-12px)}html:not(.land) #frB.on{transform:none}
 .chT{position:fixed;inset:0;display:grid;place-content:center;text-align:center;color:#fff;pointer-events:none;z-index:30;opacity:0;transition:opacity .8s;text-shadow:0 2px 24px #000a}.chT.on{opacity:1}.chT small{font:700 19px/1.2 Barlow,system-ui,sans-serif}.chT b{font:900 clamp(38px,11vw,68px)/1 var(--T);text-wrap:balance;max-width:9em}
+#endB{display:grid;gap:12px}.eg{display:grid;gap:8px}.ec{display:grid;grid-template-columns:44px 1fr;column-gap:14px;align-items:center;padding:12px 16px 12px 12px;border-radius:16px;background:#ffffff0d;color:#c9c0b2}.ec i{grid-row:1/3;font:900 25px/44px var(--T);font-style:normal;text-align:center;height:44px;border-radius:50%;background:#ffffff12;color:#ffffff70}.ec b{font:700 18px/1.2 Barlow,system-ui,sans-serif}.ec span{font:500 15px/1.3 Barlow,system-ui,sans-serif;opacity:.85}.ec.on{background:#f6efe2;color:#1b1407}.ec.on i{background:#ffd23f;color:#1b1407}.ec.on b{font:900 25px/1.05 var(--T)}
+#endB h3{margin:14px 0 0}#endB p{margin:0;font-size:15px;opacity:.8}.er{display:grid;gap:8px}.er button{display:flex;gap:14px;align-items:center;justify-content:flex-start;text-align:left;min-height:52px}.er button b{font:900 24px/1 var(--T);min-width:26px;color:#ffd23f}#endB .er button{padding:0 18px}#endB .er .sure{background:#ffd23f!important;color:#1b1407!important}#endB .er .sure b{color:#1b1407!important}body:has(.sheet:not([hidden])) .chT{display:none}
+#endC{position:fixed;inset:0;z-index:40;display:grid;place-content:center;padding:26px;text-align:center;color:#fff;background:radial-gradient(#0006,#000d);opacity:0;transition:opacity .5s}#endC.on{opacity:1}#endC>div{display:grid;gap:12px;width:min(420px,86vw)}#endC small{font:700 19px/1.2 Barlow,system-ui,sans-serif}#endC h2{font:900 clamp(44px,14vw,78px)/.95 var(--T);margin:0;text-wrap:balance;text-shadow:0 2px 24px #000}#endC p{margin:0 0 10px;font:600 18px/1.35 Barlow,system-ui,sans-serif}html.land #endC>div{gap:7px}html.land #endC h2{font-size:44px}
 #aboutS{background:#0f0c0b!important}html:not(.land) .dock .tile{font-size:19px}html:not(.land) .dock{gap:0 13px}.abL{font-size:18px!important;font-weight:700!important;color:#fff!important;text-wrap:balance}.abP{display:grid;grid-template-columns:1fr 1fr;gap:12px}.abP figure{margin:0}.abP img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;display:block}.abP figcaption{font-size:14px;color:#ffffffb8;padding-top:8px;line-height:1.35}.abP b{display:block;font-size:19px;color:#fff}.abC{list-style:none;margin:6px 0 0;padding:0}.abC li{padding:11px 0;border-top:1px solid #ffffff17;font-size:14px;line-height:1.4}.abC b{display:block;color:#fff}.abC span{color:#ffffffb0}.abC a{color:#ffd23f}
 </style></head><body>
 <canvas id="view" aria-label="Game view"></canvas><div id="film" hidden><i></i><b><em></em>REC<span id="fT"></span></b><i></i></div><div id="ld" role="status"><svg viewBox="0 0 200 200" aria-hidden="true"><g fill="#f6efe2"><path d="M101 95c-25-1-45 24-53 46-7 19 5 35 25 34 11-1 17-7 28-7s16 7 28 7c20 1 31-16 24-35-8-21-27-44-52-45z"/><ellipse cx="37" cy="93" rx="16" ry="25" transform="rotate(-27 37 93)"/><ellipse cx="74" cy="51" rx="18" ry="29" transform="rotate(-7 74 51)"/><ellipse cx="127" cy="50" rx="18" ry="29" transform="rotate(8 127 50)"/><ellipse cx="164" cy="92" rx="16" ry="25" transform="rotate(28 164 92)"/></g></svg><b>Loading</b><div><span>Filling the water bowls</span><span>Hiding the good sausages</span><span>Teaching the cats some manners</span><span>Waking Bonnie up</span></div></div><div id="fps" hidden>60 FPS</div>
@@ -310,11 +313,12 @@ html.low #pad{transform:scale(.82);transform-origin:100% 100%}html.low #bDrive.o
   <div id="tm"><button id="play" class="cta" disabled><span class="pl"><svg class="ic " aria-hidden="true"><use href="#i-play"/></svg></span><span><b>Loading</b><small>Building the town</small></span><em></em><span class="bar"></span></button>
   <button id="free" class="cta alt" disabled><span class="pl"><svg class="ic " aria-hidden="true"><use href="#i-map"/></svg></span><span><b>Free roam</b><small>No rules, some sausages</small></span><em></em></button>
   <button class="cta alt bOnl" data-open="onlS"><b>Play online</b></button>
-  <button class="cta alt" data-open="dressS"><span class="pl"><svg class="ic " aria-hidden="true"><use href="#i-shirt"/></svg></span><span><b>Outfits</b><small>Hats and capes</small></span></button><div class="dock"><button class="tile" data-open="list"><svg class="ic " aria-hidden="true"><use href="#i-flag"/></svg><span>Goals</span></button><button class="tile" data-open="keysS"><svg class="ic " aria-hidden="true"><use href="#i-pad"/></svg><span>Controls</span></button><button class="tile" data-open="setS"><svg class="ic " aria-hidden="true"><use href="#i-gear"/></svg><span>Settings</span></button><button class="tile bSide"><svg class="ic " aria-hidden="true"><use href="#i-turn"/></svg><span>Sideways</span></button><button class="tile" data-open="aboutS"><svg class="ic " aria-hidden="true"><use href="#i-paw"/></svg><span>About</span></button></div>
+  <button class="cta alt" data-open="dressS"><span class="pl"><svg class="ic " aria-hidden="true"><use href="#i-shirt"/></svg></span><span><b>Outfits</b><small>Hats and capes</small></span></button><div class="dock"><button class="tile" data-open="list"><svg class="ic " aria-hidden="true"><use href="#i-flag"/></svg><span>Goals</span></button><button class="tile" data-open="endS"><svg class="ic " aria-hidden="true"><use href="#i-paw"/></svg><span>Endings</span></button><button class="tile" data-open="keysS"><svg class="ic " aria-hidden="true"><use href="#i-pad"/></svg><span>Controls</span></button><button class="tile" data-open="setS"><svg class="ic " aria-hidden="true"><use href="#i-gear"/></svg><span>Settings</span></button><button class="tile bSide"><svg class="ic " aria-hidden="true"><use href="#i-turn"/></svg><span>Sideways</span></button><button class="tile" data-open="aboutS"><svg class="ic " aria-hidden="true"><use href="#i-paw"/></svg><span>About</span></button></div>
   <div id="foot"><p id="saved"></p><span><svg class="ic " aria-hidden="true"><use href="#i-bone"/></svg><span id="ft"></span></span></div></div></section>
 <div id="ntQ" role="alertdialog" hidden><p></p><div><button></button><button></button></div></div><section id="mtP" hidden><div><div class="hd_"><h2></h2><div class="mtr"></div></div><p></p><div class="op"></div></div></section><section id="talk" hidden><div><div class="nm"><svg class="ic"><use id="tf" href="#i-dog0"/></svg><h2></h2></div><p></p><div id="talkO" hidden></div><div class="ft"><button id="skip">Skip</button><span>Next <svg class="ic " aria-hidden="true"><use href="#i-down"/></svg></span></div></div></section>
-<section id="pauseS" class="sheet" hidden><div><header><h2>Paused</h2><span class="pill"><svg class="ic " aria-hidden="true"><use href="#i-bone"/></svg><span id="pT_"></span></span><button class="x" data-close aria-label="Close"><svg class="ic " aria-hidden="true"><use href="#i-close"/></svg></button></header><div class="now"><b id="pCh"></b><p id="pInfo"></p></div><button class="wide" data-close><svg class="ic " aria-hidden="true"><use href="#i-play"/></svg>Keep playing</button><button class="wide ghost" id="mgQ">Leave the game</button><div class="pair"><button class="wide ghost" data-open="mapS"><svg class="ic " aria-hidden="true"><use href="#i-flag"/></svg>World map</button><button class="wide ghost bSide"><svg class="ic " aria-hidden="true"><use href="#i-turn"/></svg><span>Sideways</span></button></div><div class="grid3"><button class="tile" data-open="dressS"><svg class="ic " aria-hidden="true"><use href="#i-shirt"/></svg><span>Outfits</span></button><button class="tile" data-open="list"><svg class="ic " aria-hidden="true"><use href="#i-flag"/></svg><span>Goals</span></button><button class="tile" data-open="gamesS"><span>Minigames</span></button><button class="tile bOnl" data-open="onlS"><span>Play online</span></button><button class="tile" id="bCol"><svg class="ic " aria-hidden="true"><use href="#i-bone"/></svg><span>Collection</span></button><button class="tile" id="bPhoto"><svg class="ic " aria-hidden="true"><use href="#i-camera"/></svg><span>Photo</span></button><button class="tile" data-open="keysS"><svg class="ic " aria-hidden="true"><use href="#i-pad"/></svg><span>Controls</span></button><button class="tile" data-open="setS"><svg class="ic " aria-hidden="true"><use href="#i-gear"/></svg><span>Settings</span></button><button class="tile" id="quit"><svg class="ic " aria-hidden="true"><use href="#i-home"/></svg><span>Main menu</span></button></div><div class="stats" id="pStat"></div></div></section>
+<section id="pauseS" class="sheet" hidden><div><header><h2>Paused</h2><span class="pill"><svg class="ic " aria-hidden="true"><use href="#i-bone"/></svg><span id="pT_"></span></span><button class="x" data-close aria-label="Close"><svg class="ic " aria-hidden="true"><use href="#i-close"/></svg></button></header><div class="now"><b id="pCh"></b><p id="pInfo"></p></div><button class="wide" data-close><svg class="ic " aria-hidden="true"><use href="#i-play"/></svg>Keep playing</button><button class="wide ghost" id="mgQ">Leave the game</button><div class="pair"><button class="wide ghost" data-open="mapS"><svg class="ic " aria-hidden="true"><use href="#i-flag"/></svg>World map</button><button class="wide ghost bSide"><svg class="ic " aria-hidden="true"><use href="#i-turn"/></svg><span>Sideways</span></button></div><div class="grid3"><button class="tile" data-open="dressS"><svg class="ic " aria-hidden="true"><use href="#i-shirt"/></svg><span>Outfits</span></button><button class="tile" data-open="list"><svg class="ic " aria-hidden="true"><use href="#i-flag"/></svg><span>Goals</span></button><button class="tile" data-open="gamesS"><span>Minigames</span></button><button class="tile" data-open="endS"><span>Endings</span></button><button class="tile bOnl" data-open="onlS"><span>Play online</span></button><button class="tile" id="bCol"><svg class="ic " aria-hidden="true"><use href="#i-bone"/></svg><span>Collection</span></button><button class="tile" id="bPhoto"><svg class="ic " aria-hidden="true"><use href="#i-camera"/></svg><span>Photo</span></button><button class="tile" data-open="keysS"><svg class="ic " aria-hidden="true"><use href="#i-pad"/></svg><span>Controls</span></button><button class="tile" data-open="setS"><svg class="ic " aria-hidden="true"><use href="#i-gear"/></svg><span>Settings</span></button><button class="tile" id="quit"><svg class="ic " aria-hidden="true"><use href="#i-home"/></svg><span>Main menu</span></button></div><div class="stats" id="pStat"></div></div></section>
 <section id="list" class="sheet" hidden><div><header><h2>Goals</h2><span class="pill" id="gN"></span><button class="x" data-close aria-label="Close"><svg class="ic " aria-hidden="true"><use href="#i-close"/></svg></button></header><div id="goals"></div></div></section>
+<section id="endS" class="sheet" hidden><div><header><h2>Endings</h2><span class="pill" id="endN"></span><button class="x" data-close aria-label="Close"><svg class="ic " aria-hidden="true"><use href="#i-close"/></svg></button></header><div id="endB"></div></div></section>
 <section id="dressS" class="sheet" hidden><div><header><div id="who2"><button id="d1"><svg class="ic " aria-hidden="true"><use href="#i-dog1"/></svg><span></span></button><button id="d0"><svg class="ic " aria-hidden="true"><use href="#i-dog0"/></svg><span></span></button></div><span class="pill"><svg class="ic " aria-hidden="true"><use href="#i-bone"/></svg><span id="wT"></span></span><button class="x" data-close aria-label="Done"><svg class="ic " aria-hidden="true"><use href="#i-check"/></svg></button></header><div class="seg" id="wTab"><button data-s="">All</button><button data-s="h">Hats</button><button data-s="f">Glasses</button><button data-s="b">Clothes</button><button data-s="c">Collars</button></div><div id="rack"></div><button id="buy" class="wide hot"></button><p id="roles" hidden></p><p id="wInfo" hidden></p></div></section>
 <section id="garS" class="sheet" hidden><div><header><h2>Garage</h2><span class="pill"><svg class="ic " aria-hidden="true"><use href="#i-bone"/></svg><span id="gT"></span></span><button class="x" data-close aria-label="Close"><svg class="ic " aria-hidden="true"><use href="#i-close"/></svg></button></header><p id="gInfo"></p><h3>Paint, 5 treats</h3><div class="sw" id="gPaint"></div><h3>Neon underglow, 15 treats</h3><div class="sw" id="gNeon"></div><h3>Engine</h3><button id="gTune" class="wide ghost"></button><button class="wide" data-close><svg class="ic " aria-hidden="true"><use href="#i-wheel"/></svg>Drive out</button></div></section>
 <div id="reg" aria-live="polite"><b></b><span></span></div><section id="mapS" class="sheet" hidden><div><header><h2>Map</h2><button class="x" data-close aria-label="Close"><svg class="ic " aria-hidden="true"><use href="#i-close"/></svg></button></header><canvas id="big" width="900" height="900"></canvas><p id="bigT">Tap the map to set a marker</p><button class="wide" id="bigX" hidden>Clear marker</button></div></section>
@@ -718,7 +722,7 @@ const outer=(x,z,m)=>{let h=n2(x/70+3,z/70)*11+n2(x/21,z/21+5)*2.4,d;stp=0;const
  if(mt>0){const a=1-Math.abs(2*n2(x/98,z/98+7)-1),b=1-Math.abs(2*n2(x/37+3,z/37)-1);h+=mt*(a*a*74+b*b*17);stp=Math.max(stp,46*mt)}
  d=Math.hypot(x-GROWL.x,z-GROWL.z)/GROWL.r;if(d<1){h=h*(1-sm(1,.6,d)*.6)+150*Math.pow(1-d,1.12)*(.84+.32*n2(x/26,z/26));stp=52}
  {const hl=sm(1010,1100,x)*sm(-360,-450,z);if(hl>0)h+=hl*n2(x/95+4,z/95)*52;}if(m>W-75&&z<coast(x)-30)h+=sm(W-75,W,m)*70;return h};
-const LOT=[[240,-120,20,19,2.6],[320,-50,21,20,4.9],[550,-280,21,20,5.6],[-370,-30,21,20,3.3],[680,200,20,20,10.6]],lotIn=(x,z,p=0)=>LOT.some(l=>Math.abs(x-l[0])<l[2]+p&&Math.abs(z-l[1])<l[3]+p);
+const LOT=[[240,-120,20,19,2.6],[320,-50,21,20,4.9],[550,-280,21,20,5.6],[-370,-30,21,20,3.3],[680,200,20,20,10.6],[30,781,46,13.6,3.06]],lotIn=(x,z,p=0)=>LOT.some(l=>Math.abs(x-l[0])<l[2]+p&&Math.abs(z-l[1])<l[3]+p);
 const land=(x,z)=>{let h=0,d;const m=Math.max(Math.abs(x),Math.abs(z));
  if(m<100){d=((x-HILL.x)**2+(z-HILL.z)**2)/900;if(d<1)h+=15*(1-d)**2;d=((x-POND.x)**2+(z-POND.z)**2)/(POND.r**2);if(d<1)h-=3.4*(1-d*d);d=((x-POND.x)**2+(z-POND.z)**2)/25;if(d<1)h+=5*(1-d)}
  if(m>84){const wi=1-sm(285,390,m),rd=roadD(x,z),rh=RH,pd=padD(x,z),ph=PH;let a=0;stp=0;
@@ -843,7 +847,7 @@ for(const x of MX)for(const z of MZ)rput(x,z,[[x,z-4.1,-1,0,0,0],[x,z+4.1,-1,0,8
 const roadG=Q=>{const P=[],N=[],C=[],U=[];for(const [a,b,ln] of Q){const v=[],hw=a[6]||4.1;for(const e of[a,b])for(const s of[-1,1]){const x=e[0]+e[2]*hw*s,z=e[1]+e[3]*hw*s;v.push([x,Math.max(e[5],land(x,z))+.07,z,s,e[4]])}for(const i of[0,1,2,1,3,2]){const q=v[i];P.push(q[0],q[1],q[2]);N.push(0,1,0);C.push(.085,.088,.096);U.push(ln?q[3]:9,q[4])}}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));g.setAttribute('aR',new THREE.Float32BufferAttribute(U,2));return g};
 /* ---------- plants: leaf cards near you, pictures of the same trees far away ---------- */
-const TR=new Map,trPut=(t,x,y,z,s,c)=>{const k=Math.floor((x+W)/TS)+','+Math.floor((z+W)/TS),o=[t,x,y,z,s,c,h2(x,z)*6.283];TR.has(k)?TR.get(k).push(o):TR.set(k,[o])};
+const TR=new Map,trPut=(t,x,y,z,s,c)=>{if(!trPut.az&&Math.abs(x-30)<47&&Math.abs(z-781)<16)return;const k=Math.floor((x+W)/TS)+','+Math.floor((z+W)/TS),o=[t,x,y,z,s,c,h2(x,z)*6.283];TR.has(k)?TR.get(k).push(o):TR.set(k,[o])};
 const OAK=0,PINE=1,PALM=2,CACT=3,REDW=4,BUSH=5;
 const leafT=(()=>{const c=document.createElement('canvas');c.width=c.height=GL2&&QT()>1?1536:1024;const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t})();
 const TB=()=>{const P=[],N=[],C=[],U=[],G_=[],v=V(),b={P,
@@ -880,7 +884,7 @@ const plant=(cx,cz,hi=62,lo=470)=>{trX=cx;trZ=cz;const a=TGEO.map(()=>0),b=TGEO.
  L.sort((x,y)=>x[0]-y[0]);for(const [,t] of L)if(!put(thi,a,t))put(tlo,b,t);thi.forEach((m,i)=>{m.count=a[i];m.visible=a[i]>0;m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true});tlo.forEach((m,i)=>{m.count=b[i];m.visible=b[i]>0;m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true})};
 /* ---------- fixed scenery ---------- */
 const box=[],st=[],FAR=[],CONT=[];const pk_=a=>a[SEED()*a.length|0];// colliders and parts. box kind: 0 flat, 1 gable ridge on x, 2 gable ridge on z, 3 ramp up +x, 4 ramp up -x
-const solid=(x,z,hx,hz,h,k=0,g=0)=>box.push({x,z,hx,hz,h,k,g});
+const AZ=(x,z)=>Math.abs(x-30)<47&&Math.abs(z-781)<16;const solid=(x,z,hx,hz,h,k=0,g=0)=>AZ(x,z)&&hx<1.4?0:box.push({x,z,hx,hz,h,k,g});
 const topOf=(b,x,z)=>{const u=clamp((x-b.x)/b.hx,-1,1),w=clamp((z-b.z)/b.hz,-1,1);return b.k==1?b.h+b.g*(1-Math.abs(w)):b.k==2?b.h+b.g*(1-Math.abs(u)):b.k==3?b.h*(u+1)/2:b.k==4?b.h*(1-u)/2:b.h};
 for(const s of[-1,1]){mroad(-28.4,s*32,28.4,s*32,3.6);mroad(s*32,-28.4,s*32,28.4,3.6);for(const q of[-1,1])rput(s*32,q*32,[[s*32,q*32-3.6,-1,0,0,0,3.6],[s*32,q*32+3.6,-1,0,8,0,3.6],0]);st.push(['b','#d9cfbd',57,.1,2,0,.05,s*27.5],['b','#d9cfbd',2,.1,53,s*27.5,.05,0],['b','#d9cfbd',75,.1,2,0,.05,s*36.5],['b','#d9cfbd',2,.1,71,s*36.5,.05,0]);
 }
@@ -2711,10 +2715,10 @@ let talking=null;let frH=0;const frHelp=dt=>{const c=cur();if(!c||talking||c.ev!
 const showLine=()=>{if(drc_){if(drc_.wait)return;setTimeout(()=>0)}const {lines,i}=talking,[w,t]=lines[i];document.documentElement.classList.add('tk');$('talk').hidden=false;$('bDrive').hidden=$('pad').hidden=$('stick').hidden=true;$('talk').querySelector('h2').textContent=w=='0'?B():w=='1'?L_():w;$('talk').querySelector('.nm').classList.toggle('no',w!='0'&&w!='1');if(w=='0'||w=='1')$('tf').setAttribute('href','#i-dog'+w);$('talk').querySelector('p').textContent=t;{const o=lines[i][2],e=$('talkO');e.innerHTML='';e.hidden=!o;$('talk').classList.toggle('ch',!!o);if(o)o.forEach((a,k)=>{const b=document.createElement('button');b.textContent=a[0];b.onclick=v=>{v.stopPropagation();tone(520,700,.05,'triangle',.12);frPick(k)};e.append(b)})}if(drc_)dirLine();else if(w=='0')sfx.bark(0,.5,1);else if(w=='1')sfx.bark(1,.5,1);else if(/Mayor/.test(w))tone(700,430,.4,'triangle',.2);else tone(rnd(200,300),rnd(160,220),.18,'triangle',.2)};
 const nextLine=all=>{if(!talking||drc_?.wait||talking.lines[talking.i]?.[2])return;if(all){let k=talking.i+1;while(k<talking.lines.length&&!talking.lines[k][2])k++;if(k<talking.lines.length){talking.i=k;return showLine()}}if(!all&&++talking.i<talking.lines.length)return showLine();const d=talking.done;talking=null;document.documentElement.classList.remove('tk');$('talk').hidden=true;$('pad').hidden=$('stick').hidden=false;dirEnd();d?.()};
 $('talk').firstElementChild.onclick=e=>nextLine(!!e.target.closest('#skip'));
-const begin=()=>{let c=cur();while(c&&c.if&&!c.if()){save.story++;c=cur()}if(!c){if(mode=='story'&&!save.end)dMore();return}store();const go=()=>{save.preS=save.story;got=0;save.gotS=-1;if(c.ch&&save.chS!==c.ch){save.chS=c.ch;store();chTitle(c.ch)}if(c.from&&me.p.distanceTo(tmp.set(c.from[0],me.p.y,c.from[1]))>22)place(...c.from);c.on?.();if(c.car)wheels_(...c.car)()};if(c.pre&&save.preS!==save.story){if(c.from&&me.p.distanceTo(tmp.set(c.from[0],me.p.y,c.from[1]))>40)place(...c.from);talk(c.pre(),go,c.st)}else go()},
-chTitle=t=>{const [a,b]=t.split(': '),e=document.createElement('div');e.className='chT';e.innerHTML='<small></small><b></b>';e.firstChild.textContent=a;e.lastChild.textContent=b;document.body.append(e);setTimeout(()=>e.classList.add('on'),60);setTimeout(()=>e.classList.remove('on'),4200);setTimeout(()=>e.remove(),5200)};
+const begin=()=>{let c=cur();while(c&&c.if&&!c.if()){save.story++;c=cur()}if(!c){if(mode=='story'&&!save.end)dMore();return}store();dPrep(c);const go=()=>{save.preS=save.story;got=0;save.gotS=-1;if(c.ch&&save.chS!==c.ch){save.chS=c.ch;store();chTitle(c.ch)}if(c.from&&me.p.distanceTo(tmp.set(c.from[0],me.p.y,c.from[1]))>22)place(...c.from);c.on?.();if(c.car)wheels_(...c.car)()};if(c.pre&&save.preS!==save.story){if(c.from&&me.p.distanceTo(tmp.set(c.from[0],me.p.y,c.from[1]))>40)place(...c.from);talk(c.pre(),go,c.st)}else go()},
+chTitle=t=>{document.querySelectorAll('.chT').forEach(q=>q.remove());const [a,b]=t.split(': '),e=document.createElement('div');e.className='chT';e.innerHTML='<small></small><b></b>';e.firstChild.textContent=a;e.lastChild.textContent=b;document.body.append(e);setTimeout(()=>e.classList.add('on'),60);setTimeout(()=>e.classList.remove('on'),4200);setTimeout(()=>e.remove(),5200)};
 const crew=()=>{const n=save.story,s=false;ally(gerald,612,-29,0);ally(diesel,-612,61,2.6);ally(dolores,704,-628,-2.4);ally(squawk,44,526,2.8);baron.visible=s&&n>=18&&n<=20;if(baron.visible)ally(baron,203,662,-1.571);rocket.visible=!s||n<21;if(blast<0)rocket.position.y=rkY;if(s&&n>=21){ally(gerald,-5,4,2);ally(diesel,5,3,-2);ally(dolores,-6,9,2);ally(squawk,3,-1.5,0,3)}if(s&&n>=17&&n<21){ally(dolores,52,528,-2.6);ally(diesel,57,526,-2.8)}};
-const finish=()=>{const c=cur();if(!c)return;c.off?.();xO=xT=null;sfx.ding();add(300,'Story!');pay(10);const nx=()=>{save.story++;store();begin()};c.post?talk(c.post(),nx,c.stP):nx()};
+const finish=()=>{const c=cur();if(!c)return;c.off?.();xO=xT=null;sfx.ding();add(300,'Story!');pay(10);const nx=()=>{save.story++;store();if(save.fl?.end)return dEnd(save.fl.end);if(save.story>=STORY.length)return dEnd(dWhich());begin()};c.post?talk(c.post(),nx,c.stP):nx()};
 const place=(x,z,y)=>{leave();me.p.set(x,floorAt(x,z,.5),z);me.v.set(0,0,0);me.flop=0;me.gr=true;me.yaw=cy=y;if(tog()){dogs[1-me.i].p.copy(me.p).x+=1.5;dogs[1-me.i].v.set(0,0,0)}look.set(x,me.p.y+1.5,z);stream(x,z,260,false);for(const d of dogs){if(d!=me&&!tog())continue;d.m.position.copy(d.p);d.yaw=y;d.m.rotation.set(0,y,0);d.m.visible=true}};
 const fade=(t,f)=>{$('fade').textContent=t;$('fade').classList.add('on');fading=true;setTimeout(()=>{f();setTimeout(()=>{$('fade').classList.remove('on');fading=false},700)},450)};let fading=false;
 const beam=new THREE.Mesh(new THREE.CylinderGeometry(1,1,60,16,1,true),new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{a:{value:.5}},side:THREE.DoubleSide,blending:THREE.AdditiveBlending,vertexShader:'varying float y;void main(){y=uv.y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform float a;varying float y;void main(){gl_FragColor=vec4(1.,.66,.15,pow(1.-y,2.)*a);}'}));S.add(beam);
@@ -2733,7 +2737,7 @@ const LMP=LAMPS2.map(a=>[a[0]+(a[0]%50>0&&a[0]%50<25?-1:1),a[1]]);for(const x of
 const glowM=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{NT},vertexShader:'varying vec2 q;void main(){q=uv-.5;vec4 p=vec4(position,1.);\n#ifdef USE_INSTANCING\np=instanceMatrix*p;\n#endif\ngl_Position=projectionMatrix*modelViewMatrix*p;}',fragmentShader:'uniform float NT;varying vec2 q;void main(){float d=1.-smoothstep(0.,.5,length(q));gl_FragColor=vec4(vec3(1.,.72,.38)*d*d*NT*(cameraPosition.y>-99.?.85:0.),1.);}'});
 const disc_=new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),pools=new THREE.InstancedMesh(disc_,glowM,LMP.length);LMP.forEach(([x,z],i)=>pools.setMatrixAt(i,new THREE.Matrix4().makeScale(13,1,13).setPosition(x,.14,z)));pools.frustumCulled=false;S.add(pools);
 const heads=new THREE.Mesh(disc_,glowM);heads.scale.set(9,1,20);S.add(heads);
-const daylight=dt=>{if(sqN)sunA=4.35;if(pk&&pk.room){sunA=rm&&rm.q.k=='burg'?4.5:2.28;OV.value=0;WET.value=0;flash=0}if(nt_.on&&!nt_.host&&nt_.sun!=null)sunA+=Math.atan2(Math.sin(nt_.sun-sunA),Math.cos(nt_.sun-sunA))*Math.min(1,dt*2);else if(save.tod=='gold')sunA+=(2.83-sunA)*Math.min(1,dt*2);else if(save.tod){const q=Math.sin(sunA);sunA=(sunA+dt*(q>.42?Math.PI/200:q>-.05?Math.PI/760:Math.PI/130))%(Math.PI*2)}else sunA+=(.72-sunA)*Math.min(1,dt*2);
+const daylight=dt=>{if(sqN)sunA=4.35;if(pk&&pk.room){sunA=rm&&rm.q.k=='burg'?4.5:2.28;OV.value=0;WET.value=0;flash=0}if(stSun&&mode=='story')sunA+=Math.atan2(Math.sin(stSun-sunA),Math.cos(stSun-sunA))*Math.min(1,dt*(drc_?9:2.5));else if(nt_.on&&!nt_.host&&nt_.sun!=null)sunA+=Math.atan2(Math.sin(nt_.sun-sunA),Math.cos(nt_.sun-sunA))*Math.min(1,dt*2);else if(save.tod=='gold')sunA+=(2.83-sunA)*Math.min(1,dt*2);else if(save.tod){const q=Math.sin(sunA);sunA=(sunA+dt*(q>.42?Math.PI/200:q>-.05?Math.PI/760:Math.PI/130))%(Math.PI*2)}else sunA+=(.72-sunA)*Math.min(1,dt*2);
  SUN.set(-Math.cos(sunA),Math.sin(sunA)*(Math.sin(sunA)>0?.6:.9),.62).normalize();const y=SUN.y,dl=sm(-.14,.2,y),ss=Math.exp(-(((y-.03)*5.2)**2)),day=y>0;DAY.value=.12+.88*dl;NT.value=1-sm(-.08,.16,y);
  LD.value.set(day?SUN.x:-SUN.x,Math.max(.13,Math.abs(y)),SUN.z).normalize();if(day){cl(sun.color,'#ff8a42','#ffd79a',sm(.04,.5,y));sun.intensity=(2.75-.6*sm(.45,.7,y))*sm(0,.13,y)}else{sun.color.set('#86a8ff');sun.intensity=1.25*sm(0,.13,-y)}
  const gh=GH.value=sm(.62,.17,Math.abs(LD.value.y))*(day?dl:0)*(1-OV.value);sun.intensity*=1-.16*gh;sun.intensity*=1-.86*OV.value;DAY.value*=1-.3*OV.value;hemi.intensity=(ultra()?.4+.05*dl:.66)*(1.05-.05*dl)*(1+.35*OV.value)*(1-.44*gh)+flash*2.5;cl(hemi.color,'#5f7fc4','#b4d4ff',dl);hemi.color.lerp(C1.set('#ffb08a'),ss*.45);cl(hemi.groundColor,'#2c3348','#8a7f5c',dl);
@@ -2752,7 +2756,7 @@ const joinUp=()=>{if(nt_.on)return;if(mode=='story')return;save.tog=true;come=0;
 const invite=()=>{if(nt_.on)return note('Your friend is playing '+nm(pal().i)+' right now');const d=pal();let bx=null;for(let t=0;t<60;t++){const a=me.yaw+Math.PI+rnd(-1.6,1.6),l=rnd(34,43),x=me.p.x+Math.sin(a)*l,z=me.p.z+Math.cos(a)*l;if(land(x,z)<-.3||near(x,z).some(b=>Math.abs(x-b.x)<b.hx+1.5&&Math.abs(z-b.z)<b.hz+1.5))continue;bx=[x,z];if(roadD(x,z)<4)break}come=rnd(5,8);come=come|0;d.at=bx||[me.p.x+3,me.p.z+3];life=null};
 const arrive=dt=>{const d=pal();if(come>0){if((come-=dt)<=0){come=-14;d.p.set(d.at[0],floorAt(d.at[0],d.at[1],1),d.at[1]);d.v.set(0,0,0);d.gr=true;d.flop=0;d.hold=null}return}come+=dt;const x=me.p.x-d.p.x,z=me.p.z-d.p.z,l=Math.hypot(x,z)||1;if(l<5||come>=0||l>60){if(l>12){d.p.set(me.p.x+2,floorAt(me.p.x+2,me.p.z,me.p.y+.5),me.p.z)}come=0;joinUp();return}
  const w=Math.sin(time*3)*(Math.hypot(d.v.x,d.v.z)<4?1.3:.1),a=Math.atan2(x,z)+w;stepDog(d,dt,Math.sin(a),Math.cos(a),true);d.zoom=1;if(Math.hypot(d.v.x,d.v.z)<3&&d.gr&&Math.random()<dt*3)jump(d)};
-const stepPal=dt=>{if(nt_.on)return ntPal(dt);if(bt)return btPal(dt);const d=pal();if(hz&&d.stay&&!ride){const g=d.stay;if(d.flop>0)d.flop=0;stepDog(d,dt,0,0,false);d.p.x=g[0];d.p.z=g[1];d.v.x=d.v.z=0;return}if(p2&&!hz)return p2Step(dt);if(d.sg&&(tog()||come||gone_>0||!life||life.a!='scn'))sceneOff(d);if(way&&Math.hypot(way.x-me.p.x,way.z-me.p.z)<(way.pal?4.500:5)){if(way.pal&&!tog())joinUp();way=null}if(tog()){ai(d,dt);if(mode=='free'&&!sw){const b=Math.floor(save.bond/90);save.bond+=dt;if(Math.floor(save.bond/90)>b){pay(5);note('Best friends, level '+(b+1)+'. 5 treats')}}}else if(come)arrive(dt);else{alone(d,dt);if(playing&&!sw&&(textT-=dt)<0){textT=rnd(80,150);text(pick(['where are you??','I am '+life.n+'. You coming?','found a sausage. ate the sausage.','what does Grubb even DO all day','you left me on read','bring snacks','I can hear you causing trouble from here','call me','just met a seagull. We are enemies now.']))}}};
+const stepPal=dt=>{if(nt_.on)return ntPal(dt);if(mode=='story'&&save.solo&&!p2){const d=pal();if(d.sg)sceneOff(d);life=null;if(!(drc_&&drc_.A[d.i])){d.m.visible=false;d.p.set(me.p.x,-90,me.p.z);d.v.set(0,0,0);d.flop=0;d.gr=true}return}if(bt)return btPal(dt);const d=pal();if(hz&&d.stay&&!ride){const g=d.stay;if(d.flop>0)d.flop=0;stepDog(d,dt,0,0,false);d.p.x=g[0];d.p.z=g[1];d.v.x=d.v.z=0;return}if(p2&&!hz)return p2Step(dt);if(d.sg&&(tog()||come||gone_>0||!life||life.a!='scn'))sceneOff(d);if(way&&Math.hypot(way.x-me.p.x,way.z-me.p.z)<(way.pal?4.500:5)){if(way.pal&&!tog())joinUp();way=null}if(tog()){ai(d,dt);if(mode=='free'&&!sw){const b=Math.floor(save.bond/90);save.bond+=dt;if(Math.floor(save.bond/90)>b){pay(5);note('Best friends, level '+(b+1)+'. 5 treats')}}}else if(come)arrive(dt);else{alone(d,dt);if(playing&&!sw&&(textT-=dt)<0){textT=rnd(80,150);text(pick(['where are you??','I am '+life.n+'. You coming?','found a sausage. ate the sausage.','what does Grubb even DO all day','you left me on read','bring snacks','I can hear you causing trouble from here','call me','just met a seagull. We are enemies now.']))}}};
 
 /* ---------- the switch: up to the sky, across the map, down to the other dog ---------- */
 const HS=[17,58,170],HB=[17,60,190,470],swFlash=()=>{const f=$('swF');f.classList.remove('f');f.offsetWidth;f.classList.add('f');noise(.28,700,.35);tone(150,60,.25,'sine',.3)};
@@ -2763,7 +2767,7 @@ const swCam=dt=>{const q=sw,n=q.hs.length,S_=.46;q.t+=dt;const up_=n*S_,A=up_+q.
  else{if(!q.done){q.done=true;q.mid()}const j=Math.min(n-1,Math.floor((q.t-A)/S_));k=n+1+j;const u=ez((q.t-A-j*S_)/(S_*.75)),p=q.hs[n-1-j],g=j==n-1?q.hs[0]*.55:q.hs[n-2-j];h=p+(g-p)*u;x=me.p.x;z=me.p.z}
  if(k!=q.k){q.k=k;if(k!=n)swFlash()}const y=Math.max(land(x,z),0);cam.zoom=1;cam.up.set(0,0,-1);cam.position.set(x,y+h,z+.01);cam.lookAt(x,y,z);cam.updateProjectionMatrix();
  if(q.t>=all){cam.up.set(0,1,0);sw=null;document.body.classList.remove('sw');swFlash();cy=me.yaw;cp=.115;look.set(me.p.x,me.p.y+1.500,me.p.z);if(ride)cy=ride.yaw;note(act?q.title+': '+act.L.n:q.title);document.body.classList.toggle('act',!!act);hud()}};
-const switchDog=()=>{if(nt_.on)return ntAsk();if(bt||rm||jb||fg||shw||mg||pk||cst){note('Not right now!');return}if(p2)return p2Swap();trkOff();if(hz&&hz.st){if(!sw&&!act&&playing&&!talking&&!fading&&!hz.cr)hzSwap();return}if(sw||act||!playing||talking||fading||photo)return;if(race||cur()?.time||boss&&mode=='story'){note('Not right now!');return}const d=pal();if(me.hold)me.hold=null;
+const switchDog=()=>{if(nt_.on)return ntAsk();if(mode=='story'&&save.solo&&!p2)return note(nm(pal().i)+' is not here');if(bt||rm||jb||fg||shw||mg||pk||cst){note('Not right now!');return}if(p2)return p2Swap();trkOff();if(hz&&hz.st){if(!sw&&!act&&playing&&!talking&&!fading&&!hz.cr)hzSwap();return}if(sw||act||!playing||talking||fading||photo)return;if(race||cur()?.time||boss&&mode=='story'){note('Not right now!');return}const d=pal();if(me.hold)me.hold=null;
  if(tog()){if(ride){me=d;hudWho();sfx.bark(me.d.bark);note(nm(me.i)+' takes the wheel');return}d.hold=null;const calm_=!boss&&heat<6&&!stars()&&!d.swim&&land(d.p.x,d.p.z)>0&&!inBox(d.p.x,d.p.z,1.5)&&robo.dead,L=calm_?{...deck(d.i,0,1),x:d.p.x,z:d.p.z,r:d.yaw,y:undefined,road:0}:null;skyMove(d.p.x,d.p.z,()=>{me=d;hudWho();sfx.bark(d.d.bark);if(L){L.x=d.p.x;L.z=d.p.z;L.r=d.yaw;sawScene(d.i,L);actOn(d,L,2.6)}},nm(d.i),L?L.n[0].toUpperCase()+L.n.slice(1):'Right behind you',d.i);return}
  if(come)come=0;if(gone_>0||!life||life.a!='scn'){gone_=0;if(d.p.distanceTo(me.p)<120&&!d.swim&&land(d.p.x,d.p.z)>0&&!inBox(d.p.x,d.p.z,1.5)&&roadD(d.p.x,d.p.z)>4)life={...deck(d.i,0,1),x:d.p.x,z:d.p.z,r:d.yaw,y:undefined,w:life?life.w:'Around town'};else settle(d,260)}const L=life;skyMove(d.p.x,d.p.z,()=>{const old=me;way=null;if(ride)leave();endPow_();crime=0;wmax=0;if(!catcher.dead&&!boss){gone(catcher);heat=0}const at=old.p.clone();me=d;d.flop=0;life={n:'right where you left off',w:'Around town',x:at.x,z:at.z,y:at.y,r:old.yaw,a:land(at.x,at.z)<WATER?'run':'sit'};old.lt=rnd(60,110);old.la=0;hudWho();sfx.bark(d.d.bark);if(L.a=='scn'){sawScene(d.i,L);if(L.car)ridein(d,L);else actOn(d,L)}store()},nm(d.i),L.n[0].toUpperCase()+L.n.slice(1),d.i)};
 const ridein=(d,L)=>{sceneOff(d,1);const y=L.up?land(L.x,L.z)+L.up:undefined,c=prop(L.car,L.x,L.z,L.r,y,L.col?supC(L.col,'#fff',0):undefined);c.tmp=1;if(L.car=='heli')rotor(c);if(L.car=='plane')propel(c);enter(c);const v=L.v||0;c.v.set(Math.sin(L.r)*v,0,Math.cos(L.r)*v);c.spd=v;c.spin=1;c.gr=!L.up;c.yaw=L.r;seat(d,0);inp.y=0};
@@ -2788,7 +2792,7 @@ const phone=(k='home')=>{clearTimeout(phT);smsOff();$('phT').textContent=clock()
  else if(k=='job')dial('lock','Sleepy Steve',0,()=>mode=='story'?line([[0,'You are busy saving the town. Call me in free roam.']]):hz?line([[0,'You are ON a job. Hang up!']]):hzPhone());
  else if(/^hz\d$/.test(k))hzPlan(+k[2]);
  else if(/^h[sl]\d$/.test(k))hzGo(+k[2],k[1]=='s'?1:0);
- else if(k=='dog')dial('dog'+d.i,n,1,()=>{if(mode=='story'&&save.solo)line([[0,'... I am still cross with you.'],[0,'Be careful out there. Okay? Bye.']]);else if(mode=='story')line([[0,'I am literally right next to you.']]);else if(save.tog)line([[0,'I am right here. You can just talk.']],()=>opts([['bye','exit','See you later'],['home','close','Never mind']]));else if(come)line([[0,'I am coming! I stopped to smell a thing.']]);else line([[0,'Hey! I am '+(life?life.n:'busy')+'. What is up?']],()=>opts([['hang','paw','Want to hang out?'],['meet','flag','Stay there, I will come to you'],['home','close','Nothing, bye']]))});
+ else if(k=='dog')dial('dog'+d.i,n,1,()=>{if(mode=='story'&&save.solo)line([[0,'...'],[0,'Nobody answers.']]);else if(mode=='story')line([[0,'I am literally right next to you.']]);else if(save.tog)line([[0,'I am right here. You can just talk.']],()=>opts([['bye','exit','See you later'],['home','close','Never mind']]));else if(come)line([[0,'I am coming! I stopped to smell a thing.']]);else line([[0,'Hey! I am '+(life?life.n:'busy')+'. What is up?']],()=>opts([['hang','paw','Want to hang out?'],['meet','flag','Stay there, I will come to you'],['home','close','Nothing, bye']]))});
  else if(k=='hang'){line([[1,'Want to hang out?'],[0,pick(['YES. On my way!','Give me ten seconds. Running!','Finally! I was so bored. Coming!','Are there snacks? Coming anyway!'])]],()=>{invite();phT=setTimeout(()=>{if(stack[stack.length-1]=='phoneS'){stack.pop();show()}note(n+' is on the way')},1100)});S_.querySelectorAll('.row').forEach(b=>b.remove())}
  else if(k=='meet'){S_.querySelectorAll('.row').forEach(b=>b.remove());if(life){life={...life};d.lt=900;way={x:life.x,z:life.z,t:'Meet '+n+' at: '+life.w.toLowerCase(),pal:1}}line([[1,'Stay there, I will come to you.'],[0,'Okay! Not moving. Probably.']],()=>{phT=setTimeout(()=>{if(stack[stack.length-1]=='phoneS'){stack.pop();show()}},1000)})}
  else if(k=='bye'){S_.querySelectorAll('.row').forEach(b=>b.remove());line([[1,'I am off. See you later!'],[0,pick(['Okay, call me!','Fine, I had plans anyway.','Bye! Love you! Bye!'])]],()=>{save.tog=false;if(ride){settle(d)}else gone_=7;textT=70;store();phT=setTimeout(()=>{if(stack[stack.length-1]=='phoneS'){stack.pop();show()}note('Riding solo')},900)})}
@@ -5198,7 +5202,7 @@ D_COL={0:'#7fb4ff',1:'#ff8fbb',luna:'#b59cff',duke:'#ff8a7d',dotty:'#ff9d8f',map
 DS=(txt,...q)=>{const o=[];let sh=null;for(let l of txt.split('\n')){l=l.trim();if(!l)continue;if(l[0]=='@'){sh=l.slice(1);continue}if(l[0]=='?'){const a=q[+l.slice(1)];o[o.length-1][2]=a.map(c=>[c[0],c[1]||0,typeof c[2]=='string'?(/^[A-Z0-9][\w ]*(\|\w+)?: /.test(c[2])?DS(c[2]):[['P',c[2]]]):c[2]||[],c[3]]);continue}const m=/^([^:|]+)(?:\|(\w+))?:\s*(.*)$/.exec(l);if(m){o.push([m[1],m[3],undefined,m[2],sh?{cam:sh}:undefined]);sh=null}}return o},
 dKey=w=>w=='0'||w=='1'?+w:D_WHO[w]||(D_HUM[w]?w:null),
 dCast=(L,s=new Set())=>{for(const l of L){const k=dKey(l[0]=='P'?''+pal().i:l[0]=='M'?''+me.i:l[0]);if(k!==null)s.add(k);if(l[2])for(const c of l[2])if(Array.isArray(c[2]))dCast(c[2],s)}return s},
-dName=w=>w=='0'?nm(0):w=='1'?nm(1):w,
+dName=w=>w=='R'?nm(1-me.i):w=='0'?nm(0):w=='1'?nm(1):w,
 // make sure a certain person is loaded, and keep them
 rbEnsure=id=>{const P=RBP.find(p=>p.id==id);if(P)return Promise.resolve(P);return rbEnsure[id]??=rbNew(id).then(P=>{if(ultra())P.mt.envMap=ENV();RBP.push(P);const i=rbQ.indexOf(id);if(i>=0)rbQ.splice(i,1);delete rbEnsure[id];return P},e=>{delete rbEnsure[id];throw e})},
 dSpot=(x,z,r0=0)=>{for(let r=r0;r<26;r+=2)for(let i=0;i<(r?10:1);i++){const X=x+Math.sin(i*.628+r)*r,Z=z+Math.cos(i*.628+r)*r,h=land(X,Z);let ok=h>WATER+.2&&(roadD(X,Z)>5.6||r>18);{const m=Math.max(Math.abs(X),Math.abs(Z));if(m>24.5&&m<39.5&&r<20)ok=false}for(const [a,b] of[[0,0],[3.4,0],[-3.4,0],[0,3.4],[0,-3.4],[2.4,2.4],[-2.4,2.4],[2.4,-2.4],[-2.4,-2.4]])if(ok&&(inBox(X+a,Z+b,.5)||Math.abs(land(X+a,Z+b)-h)>1.25))ok=false;if(ok)return[X,Z]}return[x,z]};
@@ -5212,16 +5216,16 @@ dirSet=q=>{const st=q.st,at=st.at||[me.p.x,me.p.z,me.yaw],[X,Z]=st.fix?at:dSpot(
  D.sort((a,b)=>(a!=me.i)-(b!=me.i));if(G.length)D.forEach((k,i)=>put(k,i?1.05:-.95,i?-.25:0,i?-.16:.16));else D.forEach((k,i)=>put(k,D.length>1?(i?1.2:-1.2):0,0,D.length>1?(i?-.95:.95):0,'stand'));
  let hi=0;G.forEach((k,i)=>{const n=G.length,row=n>5?i%2:0,A=put(k,(i-(n-1)/2)*(n>5?1.25:1.9),D_HUM[k]?3.1:2.9+row*1.5,Math.PI-(i-(n-1)/2)*.16,i%3==1?'stand':'sit');if(D_HUM[k]){A.t='h';const o=A.o=mkM(A.x,A.z,undefined,{rb:D_HUM[k][0]});o.rbk=1;o.p.y=A.y+o.h[1];o.yaw=A.yw;o.m.position.copy(o.p);o.pn=0}else{const br=BRD[k];if(!br?.g){delete q.A[k];return}A.t='b';A.br=br;br.X=NaN;A.d={p:V(A.x,A.y,A.z),yaw:A.yw,v:V(),m:{visible:true,children:[]},sg:A.po=='sit'?1:null,gr:true,flop:0,swim:false};A.M={k,bk:0,say:0,nod:0,tilt:0}}});
  for(const d of dogs){const A=q.A[d.i];q['v'+d.i]=d.m.visible;if(A){A.t='m';A.d=d;d.hold=null;d.m.visible=true}else d.m.visible=d==me}
- q.hi=hemi.intensity;hemi.intensity*=1.6;q.hid=[];for(const o of props)if(o.m.visible&&Math.hypot(o.p.x-X,o.p.z-Z)<(o.k.car?o.h[2]+9.5:3.6)&&!st.keep&&!Object.values(q.A).some(A=>A.o==o)&&!OP.includes(o)){o.m.visible=false;q.hid.push(o)}for(const o of folk)if(!o.dead&&o.m.visible&&Math.hypot(o.p.x-X,o.p.z-Z)<5.5&&!Object.values(q.A).some(A=>A.o==o)){o.m.visible=false;q.hid.push(o)}for(const o of OP)if(o.m?.visible){o.m.visible=false;q.hid.push(o)}
+ q.hi=hemi.intensity;hemi.intensity*=Math.sin(sunA)<-.1?2.3:1.6;q.hid=[];for(const o of props)if(o.m.visible&&Math.hypot(o.p.x-X,o.p.z-Z)<(o.k.car?o.h[2]+9.5:3.6)&&!st.keep&&!Object.values(q.A).some(A=>A.o==o)&&!OP.includes(o)){o.m.visible=false;q.hid.push(o)}for(const o of folk)if(!o.dead&&o.m.visible&&Math.hypot(o.p.x-X,o.p.z-Z)<5.5&&!Object.values(q.A).some(A=>A.o==o)){o.m.visible=false;q.hid.push(o)}for(const o of OP)if(o.m?.visible){o.m.visible=false;q.hid.push(o)}
  // somebody who is only on television
  q.tv_=[];for(const k of st.tv||[]){const A=q.A[k];if(!A)continue;A.po='stand';const m=mesh([['b','#4a3423',1.8,.92,1,0,.5,0],['b','#2b1d13',1.86,.06,1.04,0,.95,0],['c','#1b1410',.09,.1,.09,-.75,.04,.36],['c','#1b1410',.09,.1,.09,.75,.04,.36],['c','#1b1410',.09,.1,.09,-.75,.04,-.36],['c','#1b1410',.09,.1,.09,.75,.04,-.36],['b','#2b1d13',.16,1.12,1,-.82,1.52,0],['b','#2b1d13',.16,1.12,1,.82,1.52,0],['b','#4a3423',1.8,.14,1,0,2.12,0],['c','#d8b04a',.12,.06,.12,-.45,.6,.53,HP],['c','#d8b04a',.12,.06,.12,-.2,.6,.53,HP],['b','#1b1410',.7,.28,.03,.4,.6,.51],['c','#8d949a',.03,.9,.03,-.25,2.6,0,0,0,.4],['c','#8d949a',.03,.9,.03,.25,2.6,0,0,0,-.4]]),b=new THREE.Mesh(new THREE.PlaneGeometry(1.5,1.12),new THREE.ShaderMaterial({uniforms:{t:uT},vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 v;uniform float t;void main(){vec3 c=mix(vec3(.05,.16,.42),vec3(.35,.62,.95),v.y);c+=.06*sin(v.y*160.+t*9.);gl_FragColor=vec4(c,1.);}'})),g=new THREE.Mesh(new THREE.PlaneGeometry(1.5,1.12),new THREE.MeshBasicMaterial({color:0x9fd0ff,transparent:true,opacity:.12,depthWrite:false}));b.position.set(0,1.52,-.44);g.position.set(0,1.52,.47);m.add(b,g);m.position.set(A.x,A.y,A.z);m.rotation.y=A.yw;S.add(m);q.tv_.push(m)}
  st.on?.(q)},
 dirEnd=()=>{const q=drc_;if(!q)return;drc_=null;q.st.off?.(q);for(const m of q.tv_||[])S.remove(m);for(const o of q.hid||[])o.m.visible=true;if(q.hi)hemi.intensity=q.hi;muF=null;document.documentElement.classList.remove('dr');for(const k in q.A){const A=q.A[k];if(A.t=='h'){A.o.rbk=0;rmM(A.o)}else if(A.t=='b'){A.br.g.visible=false;A.br.X=NaN}}for(const d of dogs){if(d.sg&&d.sg.L.id>=210&&d.sg.L.id<230)sceneOff(d,1);const A=q.A[d.i];if(A&&(d==me||tog())){d.p.set(A.x,A.y,A.z);d.yaw=A.yw;d.v.set(0,0,0);d.gr=true;d.m.rotation.set(0,A.yw,0);d.m.position.copy(d.p)}else if(d!=me)d.m.visible=q['v'+d.i]}cam.fov=q.f0;cam.zoom=1;cam.updateProjectionMatrix();cy=me.yaw;look.set(me.p.x,me.p.y+1.4,me.p.z);dBlack(1,!0);requestAnimationFrame(()=>drc_||dBlack(0));if(navigator.webdriver)dBlack(0,!0)},
 // people mumble. Only dogs are worth listening to
 mumble=(n,f)=>{if(!ac||ac.state!='running')return;const o=ac.createOscillator(),b=ac.createBiquadFilter(),g=ac.createGain(),t=ac.currentTime+.02;o.type='sawtooth';b.type='bandpass';b.Q.value=2.2;g.gain.value=0;let x=t;for(let i=0;i<n;i++){const l=rnd(.09,.2),p=f*rnd(.85,1.2)*(i==n-1?.82:1);o.frequency.setValueAtTime(p,x);o.frequency.linearRampToValueAtTime(p*rnd(.88,1.1),x+l);b.frequency.setValueAtTime(rnd(420,1100),x);b.frequency.linearRampToValueAtTime(rnd(420,1100),x+l);g.gain.setValueAtTime(.001,x);g.gain.linearRampToValueAtTime(.2,x+.025);g.gain.linearRampToValueAtTime(.001,x+l);x+=l+(Math.random()<.2?.12:.02)}o.connect(b).connect(g).connect(out);done_(o,b,g);o.start(t);o.stop(x+.05);return x-t},
-dirLine=()=>{const q=drc_,l=talking?.lines[talking.i];if(!q||q.wait||!l)return;const k=dKey(l[0]),A=k===null?null:q.A[k],mood=l[3]||'calm',txt=l[1];q.n++;q.t=0;q.k=k;q.mood=mood;q.len=clamp(.75+txt.length*.052,1.5,7.5);q.S_=[];q.ch=!!l[2];
- $('talk').querySelector('h2').textContent=dName(l[0])+(q.st.tv?.includes(l[0])?', on TV':'');$('talk').querySelector('h2').style.color=D_COL[k]||(D_HUM[k]?'#e9dfcf':'#ffd23f');
- if(D_HUM[k]){mumble(clamp(txt.length/7|0,2,16),(D_HUM[k][1])*135);q.S_=[[0,q.len*.8,'say']]}else if(k!==null){const v=k===0?'bog':k===1?'bon':k=='button'?'pearl':k;q.S_=dogTalk(v,{calm:'calm',happy:'happy',sad:'sad',angry:'angry',scared:'scared',ask:'ask',howl:'howl',sneaky:'sneaky',proud:'happy',shy:'sad',shock:'scared',laugh:'happy'}[mood]||'calm',Math.min(2.6,q.len*.6),.75)}
+dirLine=()=>{const q=drc_,l=talking?.lines[talking.i];if(!q||q.wait||!l)return;const rd=l[0]=='R'?1-me.i:null,k=dKey(l[0]),A=k===null?null:q.A[k],mood=l[3]||'calm',txt=l[1];q.n++;q.t=0;q.k=k;q.mood=mood;q.len=clamp(.75+txt.length*.052,1.5,7.5);q.S_=[];q.ch=!!l[2];
+ $('talk').querySelector('h2').textContent=dName(l[0])+(q.st.tv?.includes(l[0])?', on TV':'');$('talk').querySelector('h2').style.color=D_COL[rd??k]||(D_HUM[k]?'#e9dfcf':'#ffd23f');
+ const hu=D_HUM[k]||D_HUM[l[0].split(', on the')[0]];if(rd!==null)dogTalk(rd?'bon':'bog',({shy:'sad',shock:'scared',laugh:'happy',proud:'happy'})[mood]||mood,Math.min(2.6,q.len*.6),.45);else if(hu){mumble(clamp(txt.length/7|0,2,16),hu[1]*135);q.S_=[[0,q.len*.8,'say']]}else if(k!==null){const v=k===0?'bog':k===1?'bon':k=='button'?'pearl':k;q.S_=dogTalk(v,{calm:'calm',happy:'happy',sad:'sad',angry:'angry',scared:'scared',ask:'ask',howl:'howl',sneaky:'sneaky',proud:'happy',shy:'sad',shock:'scared',laugh:'happy'}[mood]||'calm',Math.min(2.6,q.len*.6),.75)}
  if(A?.t=='b'){A.M.nod=mood=='happy'||mood=='proud'?.9:0;A.M.tilt=mood=='ask'||mood=='shy'?1.6:0}
  dirShot(l[4]?.cam)},
 dHead=A=>{if(A.t=='b')A.br.bn[A.br.I.Head].getWorldPosition(A.h);else if(A.t=='h')A.o.H.getWorldPosition(A.h),A.h.y+=.14;else A.d.hd.getWorldPosition(A.h);return A.h},
@@ -5270,7 +5274,7 @@ dAt=(P,s)=>{s=clamp(s,0,P.tot-.01);let i=0;while(i<P.l.length-1&&s>P.l[i])s-=P.l
 dDrive=(o,P,loop,dt)=>{o.s=(o.s||0)+o.sp*dt;const b=loop?pathAt(P,o.s):dAt(P,o.s);o.ox=(o.ox||0)*(1-dt*1.4);const k=Math.min(1,dt*7);o.p.x+=(b[0]+Math.cos(b[2])*o.ox-o.p.x)*k;o.p.z+=(b[1]-Math.sin(b[2])*o.ox-o.p.z)*k;o.yw_+=angd(o.yw_,b[2])*Math.min(1,dt*6);const fx=Math.sin(o.yw_)*1.6,fz=Math.cos(o.yw_)*1.6,a=floorAt(o.p.x+fx,o.p.z+fz,o.p.y+.6),c=floorAt(o.p.x-fx,o.p.z-fz,o.p.y+.6);o.p.y+=((a+c)/2+o.h[1]+.02-o.p.y)*Math.min(1,dt*14);E0.set(-Math.atan2(a-c,3.2),o.yw_,0,'YXZ');o.m.quaternion.setFromEuler(E0);E0.order='XYZ';o.m.position.copy(o.p);o.m.visible=true;if(o.wh)bodyMo(o,dt)},
 /* chase it down and ram it until it stops */
 mChase=(t,P,o={})=>{let v=null,far=0,last=0;const at_=q=>o.open?dAt(P,q):pathAt(P,q);return MD_(t,{...o,on(){v=dVan(...at_(o.s0||0),o.k,o.c);v.s=o.s0||0;v.sp=0;v.ram=1;v.gc=o.wait??2.2;far=0;last=0;v.ctl=(q,dt)=>{const d=distMe(q.p.x,q.p.z);v.gc-=dt;const w=v.gc>0?0:clamp(18.5-(d-12)*.5,6,o.top||18.5)*(1-Math.min(.45,(q.dm||0)*.26));q.sp+=clamp(w-q.sp,-22*dt,9*dt);dDrive(q,P,!o.open,dt)};o.on?.(v)},off(){xO=null;if(ride)ride.hero=0;dRm(v);v=null;o.off?.()},tgt:()=>v?[v.p.x,v.p.z]:null,at:()=>v?[v.p.x,v.p.z]:P.pts[0],
- step(dt){if(!v)return;if(ride)ride.hero=1;const hp=o.hp||1.5,q=clamp((v.dm||0)/hp,0,1),d=distMe(v.p.x,v.p.z);if(ride&&d<v.h[2]+ride.h[2]+.6){v.dm=(v.dm||0)+dt*.055;last=v.dm}xO=()=>`Ram the ${o.k?'truck':'van'}! ${Math.round(q*100)}%`;if((v.dm||0)>last+.02){last=v.dm;v.sp*=.55;o.hit?.(q);if(!ride)0}if(q>=1){crSnd(16);shake=.6;return dDone()}far=d>150?far+dt:0;if(far>5||o.open&&v.s>P.tot-6)dFail('It got away! Try again')},auto(){v&&(v.dm=(v.dm||0)+.4)}})},
+ step(dt){if(!v)return;if(ride)ride.hero=1;const hp=o.hp||1.5,q=clamp((v.dm||0)/hp,0,1),d=distMe(v.p.x,v.p.z);if(ride&&d<v.h[2]+ride.h[2]+.6){v.dm=(v.dm||0)+dt*.055;last=v.dm}xO=()=>`Ram the ${o.nm||(o.k?'truck':'van')}! ${Math.round(q*100)}%`;if((v.dm||0)>last+.02){last=v.dm;v.sp*=.55;o.hit?.(q);if(!ride)0}if(q>=1){crSnd(16);shake=.6;return dDone()}far=d>150?far+dt:0;if(far>5||o.open&&v.s>P.tot-6)dFail('It got away! Try again')},auto(){v&&(v.dm=(v.dm||0)+.4)}})},
 /* follow it without being seen */
 mTail=(t,P,o={})=>{let v=null,lo=0,cl=0;return MD_(t,{...o,on(){const a=dAt(P,o.s0||0);v=dVan(...a,o.k,o.c);v.s=o.s0||0;v.gc=o.wait??2.5;lo=cl=0;v.ctl=(q,dt)=>{v.gc-=dt;const b=dAt(P,v.s+14)[2],w=v.gc>0?0:(o.sp||10.5)*(Math.abs(angd(q.yw_,b))>.5?.55:1);q.sp+=clamp(w-q.sp,-16*dt,6*dt);dDrive(q,P,0,dt)};o.on?.(v)},off(){xO=null;dRm(v);v=null;o.off?.()},tgt:()=>v?[v.p.x,v.p.z]:null,at:()=>v?[v.p.x,v.p.z]:P.pts[0],
  step(dt){if(!v)return;const d=distMe(v.p.x,v.p.z);cl=Math.max(0,cl+(d<11?dt:-dt*.7));lo=Math.max(0,lo+(d>78?dt:-dt));xO=()=>d<14?'Too close! Back off':d>62?'You are losing it! Faster':'Stay behind the van';if((v.dm||0)>.05&&d>12)crFix(v);if(cl>2.4||(v.dm||0)>.05)return dFail('They saw you! Try again');if(lo>7)return dFail('You lost the van. Try again');if(v.s>=P.tot-2)return dDone()},auto(){v&&(v.s+=60)}})},
@@ -5461,7 +5465,63 @@ mSneak('Sneak in behind the television tower',[{rb:'security_male_01',p:[[700,-7
   P|happy: That was kind.`,()=>fS('kind',(fl('kind')||0)+1)],['Ask Button what she means',2,'Button|scared: Nothing. I did not say anything. I am a good dog.'],['Ignore the tiny one',0,'Button|sad: ...']])}));
 const CHT_=10;
 // the end of what is finished so far
-const dMore=()=>{fS('wait',1);note('To be continued. The next chapter is coming soon!')};
+const dMore=()=>dEnd(dWhich());
+
+/* ================= Dognapped, part 5: being apart, the academy, and three more kinds of missions ================= */
+let stSun=0,dCrowd=null;
+const oN=()=>nm(pal().i),he_=(a,b)=>pal().i?b:a,taken=()=>fl('left')?'left':'hero',
+/* before a mission starts: who are we, are we alone, what time is it */
+dPrep=c=>{stSun=c.sun||0;if(c.hero&&fl('hero')==null)fS('hero',me.i);if(c.ch){const n=STORY.filter((x,i)=>x.ch&&i<=save.story).length;(save.cps??={})[n]={s:save.story,fl:{...save.fl},fr:frV(),so:save.solo||0,w:me.i}}
+ if(c.solo!=null){const s=typeof c.solo=='function'?+c.solo():c.solo;if(save.solo&&!s){save.solo=0;frBack()}else{if(ride)leave();save.solo=s}}
+ if(save.solo){const w=c.who=='P'?1-(fl('hero')||0):fl('hero')||0;if(me.i!=w){if(ride)leave();me.hold=null;me=dogs[w];hudWho();if(c.from)place(...c.from)}}
+ dCrd(c.crowd||null);dStage(c.stage)},
+/* the whistle: everybody freezes until they bark */
+dFz=(s,o,dt)=>{s.t=(s.t??o.wh)-dt;if(s.t<0){s.t=o.wh;s.h=3;s.n=barkN;s.p=[me.p.x,me.p.z];dWhis();pop('Bark!')}if(s.h>0){s.h-=dt;if(barkN!=s.n){s.h=0;pop('Shook it off!');sfx.ding()}else if(!ride){me.p.x=s.p[0];me.p.z=s.p[1];me.v.x=me.v.z=0;me.bonk=0}return s.h>0}return false},
+/* things to smash */
+dSpk=(x,z,y=land(x,z))=>{const m=mesh([['c','#5b6168',.5,3.4,.5,0,1.7,0],['c','#3b4046',1.6,.25,1.6,0,.12,0],['b','#f4d9e6',1.7,2.1,1.1,0,4.1,0],['b','#e58fb0',1.8,.18,1.2,0,5.2,0],['b','#e58fb0',1.8,.18,1.2,0,3.05,0],['c','#2a2c30',1.2,.12,1.2,0,3.75,.55,1.5708],['c','#8d949a',.5,.16,.5,0,3.75,.58,1.5708],['c','#2a2c30',.66,.12,.66,0,4.75,.55,1.5708]]);m.position.set(x,y,z);S.add(m);return m},
+dAnt=(x,z,y=land(x,z))=>{const m=mesh([['c','#5b6168',1.9,.4,1.9,0,.2,0],['c','#b9c0c6',.3,6,.3,0,3,0],['c','#b9c0c6',.12,2.6,.12,0,7,0],['b','#c4473a',1.7,.12,.12,0,6.1,0],['b','#c4473a',1.3,.12,.12,0,6.7,0],['b','#c4473a',.9,.12,.12,0,7.3,0],['b','#39434d',1,1.3,.8,.8,1,0],['b','#7be04a',.3,.12,.05,.8,1.3,.42],['S','#d8dde1',1.6,.5,1.6,-.7,4.2,.4,1.1]]);m.position.set(x,y,z);S.add(m);return m},
+mBreak=(t,pts,o={})=>{let I=[],w={};return MD_(t,{...o,at:pts[0],go_:pts,on(){w={};I=pts.map(p=>{const [x,z]=dFree(p[0],p[1],1.6),y=floorAt(x,z,land(x,z)+1),m=(o.mk||dSpk)(x,z,y);m.rotation.y=p[2]||0;const b={x,z,hx:o.w||.8,hz:o.w||.8,h:y+(o.h||2.4),k:0,g:0};boxIn(b);return{x,z,y,m,b,hp:o.hp||2,cd:0}});o.on?.()},off(){xO=null;for(const q of I){S.remove(q.m);q.b.h=-99;q.b.hx=q.b.hz=0}I=[];o.off?.()},tgt(){let b=null,bd=1e9;const m=(ride||me).p;for(const q of I){const d=Math.hypot(q.x-m.x,q.z-m.z);if(q.hp>0&&d<bd){bd=d;b=[q.x,q.z]}}return b||pts[0]},
+ step(dt){const l=I.filter(q=>q.hp>0).length;xO=()=>`${t}. ${pts.length-l} of ${pts.length}`;if(o.wh&&l&&dFz(w,o,dt)){xO=()=>'The whistle! BARK to shake it off!';return}for(const q of I){q.cd-=dt;q.m.rotation.z=q.hp>0?Math.max(0,q.cd-.15)*Math.sin(time*50)*.12:q.m.rotation.z;if(q.hp<=0){if(!o.keep&&q.m.visible){q.m.rotation.x=Math.min(1.5,q.m.rotation.x+dt*3.4)}continue}const d=Math.hypot(q.x-me.p.x,q.z-me.p.z);if(q.cd<0&&(me.bonk>0&&d<(o.w||.8)+2.2&&!ride||ride&&Math.hypot(q.x-ride.p.x,q.z-ride.p.z)<4.4&&ride.v.length()>6)){q.cd=.6;q.hp--;sfx.bonk();snHit('crash',.4,{i:0});shake=.25;burst(tmp.set(q.x,q.y+1.6,q.z),['#ffd27a','#c9ced4'],12,5,.1,6);if(q.hp<=0){q.b.h=-99;q.b.hx=q.b.hz=0;const n=pts.length-l;if(o.keep)q.m.visible=false;burst(tmp.set(q.x,q.y+2,q.z),['#ffd23f','#fff','#ff8fbb'],26,8,.16,7);add(120,o.pop||'Smashed!');o.got?.[n]&&note(o.got[n]);o.hit?.(n,q);if(l<=1)return dDone()}}}},auto(){const q=I.find(q=>q.hp>0);if(q){if(ride)leave();me.p.set(q.x,q.y,q.z+(o.w||.8)+1);me.bonk=.2;q.cd=-1}}})},
+/* bark or howl until the whole world can hear it */
+mLoud=(t,x,z,o={})=>{let v=0,bn=0,si=0,w={},fl_=0;return MD_(t,{...o,at:[x,z],on(){v=si=fl_=0;bn=barkN;w={};o.on?.()},off(){xO=null;o.off?.()},tgt:()=>[x,z],step(dt){const D=Math.hypot(me.p.x-x,me.p.z-z);if(D>9){bn=barkN;xO=()=>o.go||'Go to the marker';return}const n=barkN-bn;bn=barkN;if(n){v+=n*(o.k||.05);shake=Math.max(shake,.06+v*.12);burst(tmp.copy(me.p).setY(me.p.y+1.6),['#ffd23f','#fff'],4+v*10|0,4+v*4,.1,6)}v=clamp(v-dt*(o.d||.05),0,1);if(o.wh){w.t=(w.t??o.wh)-dt;if(w.t<0){w.t=o.wh;dWhis();pop('She blows the whistle!');v=Math.max(0,v-.16)}}xO=()=>`${o.txt||'BARK! Louder!'} ${Math.round(v*100)}%`;const L=o.say||[];if(si<L.length&&v>(si+1)/(L.length+1)){const l=L[si++];note(l[0]);if(l[1])dogTalk(l[1]=='P'?(pal().i?'bon':'bog'):l[1],l[2]||'howl',1.6,.8);else sfx.howl?.()}if(v>=1)return dDone()},auto(){me.p.set(x,floorAt(x,z,land(x,z)+1),z);barkN+=2}})},
+/* rows and rows of dogs, all sitting perfectly still */
+dBake=o=>{const d={p:V(0,0,0),yaw:0,v:V(),m:{visible:true,children:[]},sg:1,gr:true,flop:0,swim:false},M={k:o.k,bk:0,say:0,nod:0,tilt:0},X=o.X,g=o.g,h=[g.position.clone(),g.rotation.clone(),g.visible];for(let i=0;i<40;i++)brStep(o,d,M,.05);for(const b of['Neck1','Neck2','Head'])if(o.bn[o.I[b]])o.bn[o.I[b]].quaternion.copy(o.bn[o.I[b]].quaternion);g.position.set(0,0,0);g.rotation.set(0,0,0);g.updateMatrixWorld(true);o.sk.update();const R_=o.M.map(m=>{const s=m.geometry,n=s.attributes.position.count,q=new THREE.BufferGeometry(),P=new Float32Array(n*3),v=V(),N=new Float32Array(n*3),si=s.attributes.skinIndex,sw=s.attributes.skinWeight,nn=s.attributes.normal,B=new THREE.Matrix4(),T=new THREE.Matrix4(),nv=V(),a=V();for(let i=0;i<n;i++){v.set(0,0,0);nv.set(0,0,0);for(let k=0;k<4;k++){const w=sw.array[i*4+k];if(!w)continue;const b=si.array[i*4+k];T.multiplyMatrices(o.sk.bones[b].matrixWorld,o.sk.boneInverses[b]);a.fromBufferAttribute(s.attributes.position,i).applyMatrix4(T);v.addScaledVector(a,w);a.set(nn.getX(i),nn.getY(i),nn.getZ(i)).transformDirection(T);nv.addScaledVector(a,w)}v.toArray(P,i*3);nv.normalize().toArray(N,i*3)}q.setAttribute('position',new THREE.BufferAttribute(P,3));q.setAttribute('normal',new THREE.BufferAttribute(N,3));for(const k of['uv','color'])if(s.attributes[k])q.setAttribute(k,s.attributes[k].clone());q.setIndex(s.index.clone());const c=m.material,t=new THREE.MeshStandardMaterial({map:c.map,normalMap:c.normalMap,normalScale:c.normalScale,vertexColors:c.vertexColors,roughness:c.roughness,envMapIntensity:c.envMapIntensity});LOOK.push(t);if(ultra())t.envMap=ENV();return{q,t,sh:m.castShadow}});o.X=NaN;g.position.copy(h[0]);g.rotation.copy(h[1]);g.visible=false;return R_},
+dBk={},
+dCrd=L=>{const key=L?JSON.stringify(L):'';if(dCrowd?.key==key)return;if(dCrowd){for(const m of dCrowd.m){S.remove(m);m.dispose?.()}for(const b of dCrowd.b){b.h=-99;b.hx=b.hz=0}dCrowd=null}if(!L)return;const C=dCrowd={key,m:[],b:[]},ks=['maple','luna','dotty','biscuit','ziggy'],P=[];for(const [x,z,nx,nz,dx,dz,r] of L)for(let i=0;i<nx;i++)for(let j=0;j<nz;j++){if(q_low()&&(i+j)%2)continue;P.push([x+(i-(nx-1)/2)*dx,z+(j-(nz-1)/2)*dz,r,(i*3+j*2+(i*j)%3)%ks.length])}
+ const y_=p=>floorAt(p[0],p[1],land(p[0],p[1])+1);for(const p of P)p[4]=y_(p);for(const p of P){const b={x:p[0],z:p[1],hx:.45,hz:.6,h:p[4]+1.5,k:0,g:0};boxIn(b);C.b.push(b)}
+ (async()=>{for(let k=0;k<ks.length;k++){const A=P.filter(p=>p[3]==k);if(!A.length)continue;try{if(!dBk[ks[k]]){const o=await brGet(ks[k]);dBk[ks[k]]=dBake(o)}if(dCrowd!=C)return;const mt=new THREE.Matrix4(),q=new THREE.Quaternion(),s=V();for(const g of dBk[ks[k]]){const m=new THREE.InstancedMesh(g.q,g.t,A.length);A.forEach((p,i)=>{const z_=.94+((p[0]*13+p[1]*7)%10+10)%10*.012;mt.compose(tmp.set(p[0],p[4],p[1]),q.setFromEuler(E0.set(0,p[2],0)),s.set(z_,z_,z_));m.setMatrixAt(i,mt)});m.castShadow=g.sh;m.receiveShadow=true;m.frustumCulled=false;S.add(m);C.m.push(m)}}catch(e){console.warn(e)}}})()},
+q_low=()=>save.q=='low'||save.q=='medium';
+XS.push(()=>{if(dCrowd&&mode!='story')dCrd(null)});
+/* the academy itself. It is always there, on the quiet side of the island */
+const AC=[30,781],ACH=(()=>{const [X,Z]=AC,y=land(X,Z),L=[],F=(x,z,w,d)=>{const b={x,z,hx:w/2,hz:d/2,h:y+1.7,k:0,g:0};boxIn(b);for(let i=0,n=Math.max(1,Math.round(Math.max(w,d)/2.4));i<=n;i++)L.push(['b','#f7eef2',w>d?.3:.18,1.9,w>d?.18:.3,x+(w>d?-w/2+w*i/n:0),y+.95,z+(w>d?0:-d/2+d*i/n)]);for(const h of[.6,1.35])L.push(['b','#f7eef2',w>d?w:.1,.2,w>d?.1:d,x,y+h,z])};
+ L.push(['b','#cdbfae',50,.14,5,X+1,y+.03,Z+6.2],['b','#cdbfae',5,.14,22,X,y+.032,Z+2.5],['b','#cdbfae',5,.15,22,X+29,y+.034,Z],['b','#e2d5c4',11,.16,11,X+20,y+.04,Z]);
+ F(X,Z-12.6,84,.2);F(X-42,Z,.2,25);F(X+42,Z,.2,25);F(X-24,Z+12.6,36,.2);F(X+24,Z+12.6,36,.2);
+ // the stage at the west end
+ L.push(['b','#e9b9cb',12,1,16,X-33,y+.5,Z],['b','#f7eef2',12.3,.16,16.3,X-33,y+1.04,Z]);boxIn({x:X-33,z:Z,hx:6,hz:8,h:y+1.1,k:0,g:0});for(let i=0;i<3;i++){L.push(['b','#f7eef2',.7,.34*(3-i),6,X-26.7+i*.7,y+.17*(3-i),Z]);boxIn({x:X-26.7+i*.7,z:Z,hx:.35,hz:3,h:y+.34*(3-i),k:0,g:0})}
+ for(const s of[-1,1])L.push(['c','#f7eef2',.5,7.4,.5,X-38.4,y+3.7,Z+s*7.4]);L.push(['b','#e58fb0',.3,3,15.2,X-38.4,y+6.3,Z]);boxIn({x:X-38.4,z:Z,hx:.4,hz:7.8,h:y+7.6,k:0,g:0});
+ // kennels at the other end, one like the next
+ for(let i=0;i<5;i++){const z=Z-10+i*5;L.push(['b','#f7eef2',5,2.8,4.2,X+37.6,y+1.4,z],['g','#e58fb0',5.6,1.7,4.8,X+37.6,y+3.6,z],['b','#3a2a34',.1,1.7,1.5,X+35.05,y+.9,z],['b','#ffd23f',.12,.42,.42,X+35.03,y+2.3,z]);boxIn({x:X+37.6,z,hx:2.6,hz:2.2,h:y+4,k:0,g:0})}
+ // hedges cut into bones and loudspeakers that never stop smiling
+ for(const s of[-1,1])for(let i=0;i<4;i++){const x=X-16+i*11,z=Z+s*10.6;trPut.az=1;for(let k=-2;k<=2;k++)trPut(BUSH,x+k*1.05,y-.05,z+(k&1)*.2,.62+.08*((k*7+i*3+9)%3),['#a8d080','#b8d890','#90c860'][(k+i+4)%3]);trPut.az=0;boxIn({x,z,hx:2.6,hz:.9,h:y+1.3,k:0,g:0})}
+ // the gate on the road side
+ for(const s of[-1,1]){L.push(['b','#e58fb0',1.2,5.4,1.2,X+s*5.6,y+2.7,Z+12.6],['S','#ffd23f',1.2,1.2,1.2,X+s*5.6,y+5.9,Z+12.6]);boxIn({x:X+s*5.6,z:Z+12.6,hx:.6,hz:.6,h:y+6,k:0,g:0})}L.push(['b','#f7eef2',12.4,1.7,.4,X,y+6,Z+12.6]);
+ const m=mesh(L);m.frustumCulled=true;S.add(m);
+ const sg=(t,x,y_,z,r,w,h,bg,fg)=>{const c=document.createElement('canvas');c.width=1024;c.height=Math.round(1024*h/w);const g=c.getContext('2d'),T=new THREE.CanvasTexture(c),dr=()=>{g.fillStyle=bg;g.fillRect(0,0,c.width,c.height);g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.font=`${c.height*.62|0}px "Londrina Solid",Impact,sans-serif`;g.fillText(t,512,c.height*.54,960);T.needsUpdate=true};T.encoding=THREE.sRGBEncoding;T.anisotropy=4;dr();(document.fonts?.ready||Promise.resolve()).then(dr);const q=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({map:T,roughness:.6}));q.position.set(x,y_,z);q.rotation.y=r;S.add(q);return q};
+ sg('PERFECT PAWS ACADEMY',X,y+6,Z+12.83,0,11.8,1.4,'#f7eef2','#c2487c');sg('PERFECT PAWS ACADEMY',X,y+6,Z+12.37,Math.PI,11.8,1.4,'#f7eef2','#c2487c');sg('SIT.  STAY.  SMILE.',X-38.2,y+6.3,Z,Math.PI/2,14,2.6,'#e58fb0','#fff6fa');
+ SPIN.push({m,x:X,z:Z,far:420,f:()=>{}});return y})(),
+// the good dogs, in rows, looking at the stage
+ROWS=[[AC[0]-6,AC[1],7,4,3.6,3.4,-Math.PI/2]],
+POSTER=[['b','#f3e6c4',1.2,1.6,.05,0,0,0],['b','#c4231d',1,.26,.06,0,.58,.005],['b','#5a3a22',.62,.6,.06,0,.02,.005],['S','#e9c37a',.42,.42,.08,.0,.05,.03],['S','#c99a4c',.14,.26,.06,-.21,.08,.05],['S','#c99a4c',.14,.26,.06,.21,.08,.05],['S','#1b1410',.09,.07,.05,0,0,.09],['b','#7a6a50',.8,.07,.06,0,-.42,.005],['b','#7a6a50',.6,.07,.06,0,-.56,.005]],
+KEY_q=[['y','#d8b04a',.5,.5,.12,0,.25,0],['c','#d8b04a',.1,.7,.1,0,-.3,0],['b','#d8b04a',.3,.1,.08,.14,-.55,0],['b','#d8b04a',.22,.1,.08,.12,-.38,0]],
+PARTR=[['b','#4b5660',.7,.5,.5,0,0,0],['b','#7be04a',.2,.12,.05,-.18,.08,.26],['c','#c9ced4',.05,.7,.05,.25,.5,0],['c','#d8b04a',.2,.08,.2,.16,-.06,.26,1.5708]];
+/* the big stage in San Fetcho, only there for the show */
+let dStg=null;
+const dStage=on=>{if(!!dStg==!!on)return;if(!on){S.remove(dStg.m);for(const b of dStg.b){b.h=-99;b.hx=b.hz=0}dStg=null;return}
+ const X=705,Z=-49,y=land(X,Z),B=[[X+1,Z,4,5.2,y+1.1]].map(([x,z,hx,hz,h])=>boxIn({x,z,hx,hz,h,k:0,g:0})),L=[['b','#e58fb0',8,1,10.4,1,.5,0],['b','#f7eef2',8.2,.16,10.6,1,1.04,0],['b','#2a2030',.4,6.4,10.4,4.8,4.2,0]];
+ for(const s of[-1,1]){L.push(['c','#5b6168',.3,8,.3,-2.4,4,s*5],['b','#5b6168',7.4,.3,.3,1.2,7.9,s*5])}L.push(['b','#5b6168',.3,.3,10,-2.4,7.9,0]);for(let i=0;i<5;i++)L.push(['c','#2a2c30',.6,.7,.6,-2.4,7.5,-4+i*2,0,0,.5],['S','#fff3c8',.5,.5,.5,-2.25,7.2,-4+i*2]);
+ const m=mesh(L),c=document.createElement('canvas');c.width=1024;c.height=640;const g=c.getContext('2d'),T=new THREE.CanvasTexture(c),dr=()=>{const q=g.createRadialGradient(512,330,40,512,330,640);q.addColorStop(0,'#ff9cc8');q.addColorStop(1,'#7d2a63');g.fillStyle=q;g.fillRect(0,0,1024,640);g.fillStyle='#ffffff18';for(let i=0;i<18;i++){g.beginPath();g.moveTo(512,330);g.arc(512,330,900,i*Math.PI/9,i*Math.PI/9+.17);g.fill()}g.fillStyle='#fff6fa';g.textAlign='center';g.textBaseline='middle';g.font='250px "Londrina Solid",Impact,sans-serif';g.fillText('BUTTON',512,300,940);g.fillStyle='#ffd23f';g.font='96px "Londrina Solid",Impact,sans-serif';g.fillText('LIVE TONIGHT',512,480,900);T.needsUpdate=true};T.encoding=THREE.sRGBEncoding;dr();(document.fonts?.ready||Promise.resolve()).then(dr);
+ const s=new THREE.Mesh(new THREE.PlaneGeometry(9.6,6),new THREE.MeshBasicMaterial({map:T,toneMapped:true}));s.position.set(4.58,4.2,0);s.rotation.y=-Math.PI/2;m.add(s);m.position.set(X,y,Z);S.add(m);dStg={m,b:B}};
+XS.push(()=>{if(dStg&&mode!='story')dStage(0)});
 
 /* ================= Dognapped, part 4: more kinds of missions ================= */
 const dWhis=()=>{tone(3300,3700,.5,'sine',.07);tone(3700,3300,.6,'sine',.06,.5);tone(6600,7200,.8,'sine',.018)},
@@ -5662,6 +5722,676 @@ mChase('Stop the last truck',dHw(2,[-832,-150],[-150,-478]),{open:1,s0:24,k:'car
  P|scared: Everybody is going to think WE are the dognappers.
  Duke|calm: Then you have one night to find the real one.
  ?0`,[['We go home and hide',2,'P|sad: I just want my own bed.'],['We never hide',4,'P|proud: Heads up. Tails up. Let them look.']])}));
+
+/* ================= Dognapped, part 6: chapters 5, 6 and 7 ================= */
+STORY.push(
+/* ---------------- Chapter 5 ---------------- */
+mGo('Drive home. Everybody is looking for you',-214,-18,11,{ch:'Chapter 5: Without you',hero:1,solo:0,from:[-430,44,1.8],car:['classic',-424,42,1.8],st:{mus:'mystery'},stP:{mus:'sad'},
+ pre:()=>DS(`
+ @two
+ Duke|calm: This is where I leave you. I will take the desert road and look for more trucks.
+ P|sad: Everybody in the world thinks we are dognappers.
+ Duke|proud: I do not. Neither does anybody who has ever met you.
+ M|calm: Go home, Duke. Sleep. Bite somebody. In that order.`),
+ post:()=>DS(`
+ @wide
+ Officer Barns: Stop right there! It is you! The two dogs from the television!
+ P|scared: We did not do it! We LIKE dogs! We ARE dogs!
+ Officer Barns: The news says you stole forty of them.
+ M|calm: Officer. Look at my face. Is this the face of somebody with a plan?
+ Officer Barns: ... No. No, it is not.
+ Officer Barns: I never saw you. But the posters are all over town, and other people are not as clever as me.
+ ?0`,[['Thank you, officer',3,'Officer Barns: Go on. Before I remember my job.',()=>fS('barns')],['Lick his hand',4,`Officer Barns: Oh, that is not fair. That is a very soft tongue.
+  P|laugh: Works every time.`,()=>fS('barns')],['Run!',0,`P|shock: Why are we RUNNING? He was being NICE!`]])}),
+mGet('Rip down the posters',[[-14,-6],[14,6],[-19,24],[22,-18],[-6,34],[-32,-14],[32,16]],{mesh:POSTER,from:[-52,-10,1.571],st:{mus:'mystery'},stP:{mus:'sad'},got:['"WANTED: Two bad dogs"','They got your ears all wrong','"Do not feed them"','"Do NOT fall for the big eyes"','Somebody drew a moustache on you','"Reward: one hundred sausages"','That was the last one'],
+ post:()=>DS(`
+ @two
+ P|sad: One hundred sausages. I would turn ME in for one hundred sausages.
+ M|calm: That is not funny.
+ P|sad: I was not joking. I am tired. I am hungry. I miss Luna. And everybody looks at us like we are monsters.
+ M|sad: I know.
+ P|angry: It was your idea to go to that audition. It was your idea to go to the desert.
+ ?0`,[['You are right. I am sorry',12,`P|shy: ... No. I am sorry. I am just scared.
+  M|calm: Me too.
+  P|shock: YOU are?
+  M|calm: All the time. I just do it quietly.
+  P|happy: Hey. Whatever happens next, it happens to both of us. Deal?
+  M|proud: Deal.`],['We are both tired. Let us sleep',4,`P|sad: Fine.
+  M|calm: Fine.
+  P|shy: ... Good night.`],['If you did not bark so much, we would be fine',-22,`P|shock: What did you say?
+  M|angry: You bark at EVERYTHING. You barked at the judge. You barked at a BIN.
+  P|sad: That bin was suspicious.
+  P|angry: You know what? Do it alone. You always wanted to do it alone.`,()=>fS('left')]])}),
+/* they are taken for you, or they leave and are taken */
+mGoons('They found you! Protect each other',-40,-20,7,['construction_male_05','security_male_01','construction_female_01','construction_male_02','male_adult_18'],{if:()=>!fl('left'),from:[-26,-20,-1.571],wh:9,hp:3,sun:4.2,st:{mus:'boss'},stP:{mus:'sad'},
+ pre:()=>DS(`
+ @low
+ P|sneaky: Psst. Are you awake?
+ M|calm: I am now.
+ P|scared: There is a white van outside. It has been there for ten minutes. The engine is still warm.
+ M|scared: How did they find us?
+ Van woman: Evening, doggies. Somebody very important wants to meet you.`),
+ post:()=>DS(`
+ @wide
+ M|proud: That was the last one. We did it!
+ P|happy: We are so good at th-
+ Van man: NOW! Blow it! Blow the whistle!
+ P|shock: Look out! Behind you!
+ @close
+ M|shock: What are you doing? Why did you push me?
+ P|scared: There was only one net. And it was going to land on you.
+ M|scared: No. No no no. LET GO OF ${he_('HIM','HER')}!
+ P|sad: Run. You are the clever one. You will find me. You always find me.
+ M|howl: ${oN().toUpperCase()}!`)}),
+mSniff('Follow their smell',[[-6,40],[-14,62],[-30,84],[-46,104],[-58,122],[-74,136]],'#ff9d8f',{if:()=>fl('left'),solo:1,from:[-4,30,0],sun:4.2,st:{mus:'sad'},stP:{mus:'sad'},say:{2:'They stopped here for a while',4:'They were walking back to you',5:'Another smell. Rubber. A van'},
+ pre:()=>DS(`
+ @low
+ M|sad: ... It is very quiet.
+ M|sad: I should not have said that about the barking.
+ M|calm: I like the barking.
+ M|scared: Right. Nose down. I am going to find ${he_('him','her')} and say it out loud.`),
+ post:()=>DS(`
+ @low
+ M|scared: ${he_('His','Her')} footprints go this way. Then they turn around. ${he_('He','She')} was coming BACK.
+ M|sad: ${he_('He','She')} was coming back to me.
+ M|shock: And then ... tyre tracks. And a net. And a little tooth mark in the net.
+ M|howl: ${oN().toUpperCase()}!`)}),
+mTail('Follow the van. Do not lose them',dRoad([...HWY[1].map(p=>[p[0],p[1]]),[-58,-466],[-30,-462],[5,-458],...HWY[3].slice(1,22).map(p=>[p[0],p[1]])]),{solo:1,s0:34,sp:12.5,from:[-4,-126,-2.4],car:['muscle',-7,-131,-2.4],wait:3,sun:4.2,st:{mus:'chase'},stP:{mus:'sad'},
+ pre:()=>DS(`
+ M|angry: The van! It is on the north road! I can still see the lights!
+ M|angry: If I ram it, ${oN()} gets hurt. So I follow. I stay back. I do NOT lose it.`),
+ post:()=>DS(`
+ @low
+ M|scared: A gate. A tunnel. They drove right into the mountain.
+ M|angry: Open! OPEN!
+ M|sad: ...
+ M|sad: I lost ${he_('him','her')}.
+ M|sad: I have never been to bed without somebody snoring next to me. How do you even do it?`)}),
+mLoud('Howl for help on Luna\'s hill',-138,-118,{solo:1,from:[-116,-104,-2],sun:4.45,go:'Climb to the top of the hill',txt:'BARK as loud as you can!',k:.045,d:.045,st:{mus:'sad'},stP:{mus:'sad',also:['duke','pearl','pixel','ziggy']},say:[['Nobody answers','','howl'],['Somebody far away answers!','luna','howl'],['And another one!','duke','howl'],['They are coming!','pearl','happy']],
+ pre:()=>DS(`
+ @low
+ M|sad: This is where Luna howls. Every single night.
+ M|sad: I asked her once why she does it.
+ M|calm: She said: "So that nobody has to sit in the dark alone."
+ M|calm: Okay, Luna. My turn.`),
+ post:()=>DS(`
+ @wide
+ Duke|calm: We heard you.
+ Pearl|shy: Everybody heard you, darling. They heard you in FRANCE.
+ Ziggy|happy: I brought a stick! I do not know why! It felt important!
+ M|sad: They took ${oN()}.
+ Pixel|sad: We know. We saw the posters. We know it is not true.
+ Duke|angry: So. Who do we bite?
+ M|calm: You all came. In the middle of the night.
+ Pearl|calm: Of course we came. You howled.
+ ?0`,[['I can not do this without you',0,`Pearl|happy: Then it is lucky that you are not going to.`,()=>fS('kind',(fl('kind')||0)+1)],['It is too dangerous. Go home',0,`Duke|laugh: Ha! No.
+  Ziggy|happy: What Duke said! But with a stick!`],['I will pay you in sausages',0,`Ziggy|shock: How MANY sausages?`]])}),
+mShow('Pretend to be a perfect dog',AC[0]+18,AC[1],['flop','jump','bark','flop','bonk','bark','jump','flop','bark','jump'],{solo:1,who:'P',crowd:ROWS,from:[AC[0]+27,AC[1],-1.571],st:{mus:'mystery',fix:1,at:[AC[0]+25,AC[1],-1.571]},stP:{mus:'mystery',fix:1,at:[AC[0]+25,AC[1],-1.571]},
+ pre:()=>DS(`
+ @low
+ M|scared: Ow. My head. Where am I? Is that ... the sea?
+ Luna|sneaky: Do not look at me. Sit. Smile. Look at the stage.
+ M|shock: LUNA! You are ALIVE! You are-
+ Luna|scared: SIT.
+ M|scared: Sitting.
+ Luna|sad: They watch us all day. Do what they say, exactly when they say it. The dogs who are too slow go into the quiet kennel.
+ M|scared: What is in the quiet kennel?
+ Luna|sad: Nothing. That is the bad part.
+ Luna|calm: You are the other one, ${nm(me.i)}. We are playing as you now. So play it well.`),
+ post:()=>DS(`
+ @wide
+ Miss Primrose: Lovely, lovely! What good, good dogs! The boss will be SO pleased!
+ M|sneaky: Luna. She said "the boss". She is not the boss.
+ Luna|sneaky: No. She reads everything from little cards. I do not think she likes it here either.
+ M|ask: So who writes the cards?
+ Luna|calm: I have never seen them. I have only heard a bell. A tiny little bell, at night.
+ M|sad: ${oN()} is coming for me, you know.
+ Luna|ask: How do you know that?
+ ?0`,[[`${he_('He','She')} always does`,8,`Luna|happy: Then we sit up straight, and we wait.`],['I hope so',2,'Luna|calm: Hope is a good start. I had a week of it. It works better with two.'],['I am not sure any more',-4,`Luna|sad: Oh. What happened to you two?
+  M|sad: ... Words.`]])}),
+/* ---------------- Chapter 6 ---------------- */
+mGo('Drive up Mount Growl',38,-782,9,{ch:'Chapter 6: The mountain that whispers',solo:1,sun:2.75,from:[214,-728,Math.PI],car:['pickup',214,-734,Math.PI],st:{mus:'mystery'},stP:{mus:'mystery'},
+ pre:()=>DS(`
+ Pixel|proud: I have it! Every order the vans get is sent by radio. And every signal comes from up THERE.
+ M|ask: The old observatory?
+ Pixel|scared: It has been shut since the telescope fell over.
+ Duke|calm: Somebody has turned it back on.
+ M|angry: Then we go up, and we turn it off.
+ Pixel|happy: NO! Do not turn it off! If we can get on that radio ... we can talk to ${oN()}.
+ M|shock: ... Say that again.`),
+ post:()=>DS(`
+ @wide
+ Pixel|sad: Oh no. They saw us coming. They smashed the radio.
+ M|angry: Can you fix it?
+ Pixel|proud: I once fixed a toaster with another toaster.
+ M|ask: Is that a yes?
+ Pixel|happy: Find me the pieces! They cannot be far!`)}),
+mGet('Find the radio parts',[[74,-788],[46,-800],[74,-808],[62,-788],[48,-812]],{solo:1,sun:2.85,mesh:PARTR,from:[42,-786,1.9],st:{mus:'mystery'},stP:{mus:'mystery'},got:['The speaker','A bundle of wires','The dial. It still turns','The battery. It is warm','The microphone! That is everything!'],
+ post:()=>DS(`
+ Pixel|happy: It works! It is alive! Listen!
+ @low
+ Van man, on the radio: "All dogs go to the island tonight. The last ship leaves Port Pug at midnight."
+ M|ask: What island?
+ Pixel|scared: I can not hear. There is too much noise. It is those antennas! They are shouting over everybody!
+ M|proud: Shouting? I can fix shouting.`)}),
+mBreak('Break the antennas',[[46,-788],[72,-790],[48,-810],[74,-810]],{solo:1,sun:2.95,mk:dAnt,w:.9,h:7,hp:3,wh:10,from:[60,-790,0],st:{mus:'boss'},stP:{mus:'sad'},got:['It sounds better already','I can hear the sea','I can hear dogs! Lots of dogs!','Quiet. Quiet. Listen'],
+ post:()=>DS(`
+ @low
+ Pixel|sneaky: Say something. Quick. I do not know how long this will last.
+ M|scared: Hello? Is ... is anybody there? ${oN()}?
+ M|sad: ...
+ R|shy: ... Hello?
+ M|shock: It is YOU!
+ R|happy: It is ME! There is an old radio in the wall! I have been licking it for an hour!
+ ${taken()=='left'?`M|sad: I am sorry. I am so sorry. About the barking. I love the barking.
+ R|sad: I was coming back, you know.
+ M|sad: I know. I saw your footprints.`:`M|sad: You pushed me out of the way.
+ R|calm: You would have done the same.
+ M|sad: I would have done it FIRST. You are just faster.`}
+ R|sneaky: Listen. I am on Isla Barko. There is a school here. It is called Perfect Paws. Luna is here! Everybody is here!
+ M|angry: I am coming.
+ R|scared: Hurry. Something is happening tonight. They call it "the big show". And I found out that-
+ M|scared: Hello? HELLO?
+ Pixel|sad: The battery is dead.
+ ?0`,[['Tell the radio what you did not get to say',10,`M|sad: ... You are my best friend. I should have said that first. I always say it last.
+  Pixel|sad: I am not crying. My eyes are leaking battery.`],['Isla Barko. Let us go',3,'Pixel|proud: To the port!'],['Throw the radio off the mountain',-2,`Pixel|shock: That was my FAVOURITE radio!`]])}),
+mSneak('Sneak out and find the office',[{rb:'security_male_01',p:[[AC[0]-8,AC[1]-6],[AC[0]+12,AC[1]-6]]},{rb:'security_female_01',p:[[AC[0]+14,AC[1]+6],[AC[0]-6,AC[1]+6]]},{rb:'business_male_04',p:[[AC[0]-22,AC[1]-9],[AC[0]-22,AC[1]+9]]}],[[AC[0]+20,AC[1]-8],[AC[0]+2,AC[1]-8.4],[AC[0]-15,AC[1]-9],[AC[0]-25,AC[1]+10]],{solo:1,who:'P',crowd:ROWS,from:[AC[0]+30,AC[1]+2,-1.571],r:3,sun:3.1,say:['Past the kennels','Along the hedge','Round the stage','Behind the big sign'],st:{mus:'mystery',fix:1,at:[AC[0]+25,AC[1],-1.571]},stP:{mus:'mystery'},
+ pre:()=>DS(`
+ @low
+ Luna|scared: Where are you going? If they catch you, it is the quiet kennel.
+ M|sneaky: ${oN()} is coming. I want to have something useful to say when ${he_('he','she')} gets here.
+ Luna|ask: Like what?
+ M|proud: Like who the boss is.`),
+ post:()=>DS(`
+ @low
+ M|sneaky: An office. A very small office. The chair is ... tiny.
+ M|ask: Crayons. Stickers. A map of the whole world, with a heart on every single town.
+ M|shock: "Tonight, every dog in the world comes to live with me. Then nobody will ever be lonely again."
+ M|sneaky: And there is a photo. Two puppies in one basket. One is tiny and white.
+ M|sneaky: The other one is ... wait. I know those ears.
+ M|shock: PEARL?
+ ?0`,[['Take the photo',2,`M|calm: Somebody is going to need this.`,()=>fS('photo')],['Leave it where it is',0,`M|sad: It looks like it has been held a lot.`]])}),
+mRun('Get down the mountain before the ship leaves',(()=>{const L=HWY[3].map(p=>[p[0],p[1]]).reverse();return[.12,.26,.4,.52,.64,.76,.87,.98].map(u=>L[Math.min(L.length-1,Math.round(u*(L.length-1)))])})(),64,{solo:1,sun:3.2,r:12,from:[36,-784,-1.571],car:['rally',30,-786.5,-1.571],say:['Round the back of the mountain','Down the long bend','Keep it on the road','Faster!','Past the cliff','Through the trees','Nearly down','To the main road'],st:{mus:'chase'},stP:{mus:'calm'},
+ post:()=>DS(`
+ @wide
+ Pearl|shy: May I ask you something? When you were in that tower, you met a little white dog.
+ M|calm: Button. She lost her photos. We helped her.
+ Pearl|ask: Did she say anything about ... a basket?
+ M|shock: How do you know about the basket?
+ Pearl|sad: There were two of us. A lady came in a big car. She said: "I will take the small one." I ran after that car until I could not run any more.
+ Pearl|sad: I have worn pearls ever since. I thought that if I looked like a star, she might see me on the street one day.
+ ?0`,[['Button is your sister',0,`Pearl|shock: She is ... she is ALIVE? She is on TELEVISION?
+  M|happy: She has four beds.
+  Pearl|sad: She only ever needed one.
+  Pearl|proud: Drive. Drive FASTER.`,()=>fS('pearl')],['Say you are not sure yet',0,`M|calm: I need to be sure before I say it.
+  Pearl|sad: ... I have waited five years. I can wait one more night.`]])}),
+/* ---------------- Chapter 7 ---------------- */
+mGo('Go to Port Pug',700,352,8,{ch:'Chapter 7: The last boat',solo:1,sun:4.1,from:[724,150,0],car:['suvx',728,146,0],st:{mus:'mystery'},stP:{mus:'mystery'},
+ post:()=>DS(`
+ @wide
+ Grubb: Oi! You! I know those ears!
+ M|angry: Grubb.
+ Duke|angry: Can I bite him? I have been saving it.
+ Grubb: Wait! Wait. I quit, alright? I QUIT.
+ M|ask: You quit?
+ ${fl('grubb')?`Grubb: Nobody ever gave me a second chance before. You did. I kept thinking about it. I could not sleep.
+ Grubb: Then they put puppies on that ship. PUPPIES. I may be a rotten man, but I am not THAT rotten.
+ Duke|calm: ... I will bite him later.`:`Grubb: They put puppies on that ship. Little ones. One of them fell asleep on my boot. What was I supposed to do?
+ Duke|sneaky: It could be a trap.
+ Grubb: It could be. But it is not. It is just me, being sorry. It feels horrible.`}
+ ?0`,[['Come with us, Grubb',0,`Grubb: Me? With YOU? ... I will get my keys.
+  M|sneaky: He is smiling. It looks like it hurts.`,()=>fS('grubbin')],['Give us the keys and go home',0,`Grubb: Fair enough. That is fair.`],['Bite his trousers',0,`Grubb: OW! Alright! I deserved that! That was my good pair!
+  Duke|happy: Thank you.`]])}),
+mGet('Find the container keys',[[656,398],[672,386],[640,374],[712,398],[728,388],[746,372]],{solo:1,sun:4.25,mesh:KEY_q,from:[700,372,0],st:{mus:'mystery'},stP:{mus:'mystery'},got:['A rusty one','A shiny one','One with a fish on it','One with teeth marks. Grubb looks away','A tiny one','That is all of them'],
+ post:()=>DS(`
+ @low
+ Grubb: The cages are down by the water, behind the cranes. But the night guards are on. And they are NOT nice like me.
+ M|calm: You were never nice, Grubb.
+ Grubb: I was nicer than THEM.`)}),
+mSneak('Sneak through the containers',[{rb:'security_male_01',p:[[648,398],[684,398]]},{rb:'construction_male_05',p:[[694,372],[694,410]]},{rb:'security_female_01',p:[[664,426],[640,426]]},{rb:'construction_male_02',p:[[704,420],[728,420]]},{rb:'male_adult_18',p:[[676,440],[712,440]]}],[[664,398],[682,410],[664,430],[692,442]],{solo:1,from:[640,386,1.571],r:3.2,sun:4.35,say:['Between the containers','Behind the crates','Under the crane','Down to the water'],st:{mus:'mystery'},stP:{mus:'sad'},
+ post:()=>DS(`
+ @low
+ ${gone_dog()}|scared: Who is there? Go away! I bite! I do not bite very hard, but I BITE!
+ M|happy: ${gone_dog()}! It is me!
+ ${gone_dog()}|sad: You came. They said nobody would come. They said it every day.
+ M|angry: They were wrong every day.`)}),
+mBreak('Open the cages',[[668,446],[682,450],[696,446],[710,450],[724,446]],{solo:1,mk:(x,z,y)=>dCage(x,z,y),w:1.35,h:2.3,keep:1,pop:'Free!',from:[690,436,0],sun:4.35,got:['Two puppies! And a very old beagle!','Three spaniels, all barking at once','A bulldog. He is asleep. He has missed all of it',`Out you go! Go, go, go!`,'That is twenty dogs. TWENTY!'],st:{mus:'boss'},stP:{mus:'mystery'},
+ post:()=>DS(`
+ @wide
+ ${gone_dog()}|happy: We are out! We are all out!
+ M|ask: Where is ${oN()}? Where is Luna?
+ ${gone_dog()}|sad: The first ship took them. They are on the island already.
+ Grubb: There is a fast boat at the end of the pier. The red one. It is mine. Well. It is stolen. But it is mine.
+ Ziggy|shock: Um. Everybody? There is ANOTHER boat. It is full of sausages. There is nobody on it. The keys are IN it.
+ M|sneaky: ... How full?
+ Ziggy|happy: All the way.
+ ?0`,[['Take the red boat to the island',5,`M|proud: Hold on, ${oN()}. I am coming.`],['Take the sausage boat. Just the sausages',-20,`Ziggy|shock: Really? REALLY? Right now?
+  Duke|angry: You can not be serious.
+  M|happy: It is SO full, Duke.`,()=>fS('end','sausage')],['Send the sausages to the hungry dogs first',6,`${gone_dog()}|happy: For US? All of it?
+  M|calm: You have had a bad week. Save me one.`,()=>fS('kind',(fl('kind')||0)+1)]])}),
+mRun('Take the red boat to Isla Barko',[[640,520],[560,540],[470,590],[390,660],[320,730],[262,784],[232,792]],62,{solo:1,sun:4.4,r:16,from:[694,500,2.6],say:['Out of the harbour','Past the rocks','Across the open sea','Mind the waves','You can see the island','To the south beach','Onto the sand'],...(()=>{let b=null;return{on(){b=prop('boat',668,512,-1.2,WATER-.1);b.tmp=1;enter(b)},off(){if(b){if(ride==b)leave();b=null}}}})(),st:{mus:'chase'},stP:{mus:'mystery'},
+ post:()=>DS(`
+ @two
+ M|calm: Sand. Palm trees. It smells like flowers and ... soap.
+ Duke|sneaky: Look. Over there. A big pink gate.
+ M|scared: Duke. Look at them. All those dogs.
+ Duke|scared: They are not moving. Not one of them. Not even an ear.
+ M|angry: "Sit. Stay. Smile."
+ Duke|angry: I do not like this school.`)}));
+
+/* ================= Dognapped, part 7: chapters 8, 9 and 10 ================= */
+const cold=()=>fl('left')&&frV()<30;
+STORY.push(
+/* ---------------- Chapter 8 ---------------- */
+mSneak('Sneak into Perfect Paws',[{rb:'security_male_01',p:[[AC[0]+4,AC[1]+19],[AC[0]-22,AC[1]+17]]},{rb:'security_female_01',p:[[AC[0]+30,AC[1]+7],[AC[0]+6,AC[1]+7]]},{rb:'construction_male_05',p:[[AC[0]+31,AC[1]-9],[AC[0]+31,AC[1]+4]]},{rb:'business_male_04',p:[[AC[0]-12,AC[1]-7],[AC[0]+10,AC[1]-7]]}],[[AC[0]+16,AC[1]+17],[AC[0],AC[1]+12],[AC[0]+20,AC[1]+8],[AC[0]+30,AC[1]-3]],{ch:'Chapter 8: Perfect Paws',solo:1,crowd:ROWS,from:[88,806,-1.571],r:3.2,sun:4.45,say:['Go along the fence','Through the pink gate','Behind the rows of dogs','To the kennel at the end'],st:{mus:'mystery'},stP:{mus:'mystery'},
+ pre:()=>DS(`
+ @low
+ Duke|sneaky: I will watch the road. Pearl will keep the engine running.
+ Pearl|scared: I have never kept an engine running in my life.
+ M|calm: ${oN()} is in one of those kennels. I can smell ${he_('him','her')} from here.
+ Duke|ask: What does it smell like?
+ M|happy: Home. And old cheese.`),
+ post:()=>DS(`
+ @close
+ M|sneaky: Psst. ${oN()}. It is me.
+ R|sneaky: Say something only you would say.
+ M|calm: You owe me half of a chip.
+ R|happy: IT IS YOU!`)}),
+mCage('Break your friend out',AC[0]+27,AC[1]-4,0,{solo:1,crowd:ROWS,from:[AC[0]+24,AC[1]-1,1.571],sun:4.45,stP:{mus:'calm',also:[]},
+ post:()=>fl('left')?DS(`
+ @two
+ P|calm: You came.
+ M|calm: Of course I came.
+ P|sad: You said you wanted to do it alone.
+ M|sad: ...
+ P|sad: I sat in there and I thought about it. A lot. There is not much else to do in there.
+ ?0`,[['Say sorry. Really say it',26,`M|sad: I was scared, and I was tired, and I bit the closest thing. And the closest thing was you.
+  M|sad: I am sorry. You are not too loud. The world is too quiet when you are gone.
+  P|shy: ... That is a very good sorry.
+  M|calm: I practised it on the boat. Duke cried.
+  P|laugh: DUKE cried?
+  M|happy: He said it was the salt.`,()=>{fS('sorry');fS('left',0)}],['Can we do this later?',-14,`P|sad: Sure. Later. It is always later.
+  M|calm: We have to save everybody first.
+  P|calm: I know. I am coming. I am just not smiling about it.`],['I did mean it, a bit',-40,`P|shock: Wow.
+  P|sad: Okay. I will help you save them. Because of them. And then I am going home. MY home.
+  M|sad: ... Okay.`,()=>fS('alone')]]):DS(`
+ @two
+ P|happy: YOU! It is YOU! You smell HORRIBLE! You smell like a boat!
+ M|happy: You are so THIN! Did they not feed you?
+ P|sad: They did. I could not eat it. There was nobody to steal it from me.
+ M|sad: Do not ever push me out of the way again.
+ P|calm: I will do it every single time.
+ ?0`,[['Then I will push you back',14,`P|laugh: Then we will just both fall over.
+  M|happy: Good. Both is good.`],['Promise me. Never again',8,`P|calm: I promise.
+  M|sneaky: You are crossing your toes.
+  P|laugh: I have four feet. You can not watch all of them.`],['Thank you for saving me',10,`P|shy: It was nothing.
+  M|calm: It was not nothing.`]])}),
+mBreak('Wake up the good dogs',[[AC[0]-16,AC[1]+7.4,-1.6],[AC[0]+16,AC[1]+7.4,1.6],[AC[0]-16,AC[1]-7.4,-1.6],[AC[0]+16,AC[1]-7.4,1.6],[AC[0]-22,AC[1]]],{solo:0,crowd:ROWS,wh:9,hp:2,from:[AC[0]+24,AC[1]+1,-1.571],sun:4.45,st:{mus:'boss',fix:1,at:[AC[0]+25,AC[1],-1.571]},stP:{mus:'sad',fix:1,at:[AC[0]-19.5,AC[1],-1.571],pos:{button:[0,3.4,Math.PI,'sit'],'Miss Primrose':[-2.5,3.1,2.6],luna:[2.9,.6,-1.9,'sit']}},got:['One row blinked!','A tail moved! I saw a tail!','Somebody barked!','Luna is standing up!','It is SO quiet now'],
+ pre:()=>DS(`
+ @wide
+ Luna|happy: You FOUND us! I knew it! I told them all! I told them every night!
+ M|happy: Luna! You are so skinny! You are so FLUFFY!
+ P|scared: Everybody hug later! Look at them. They are still sitting. They can not hear us.
+ Luna|sad: It is the loudspeakers. They play the whistle, all day and all night. So high that people can not hear it.
+ M|angry: Then the loudspeakers have to go.`),
+ post:()=>DS(`
+ @wide
+ M|angry: Alright! Whoever you are! It is OVER! Come out!
+ P|angry: Yes! Come out! We have seen your tiny CHAIR!
+ Miss Primrose: Please! Please stop shouting! It is not me! It was never me!
+ M|ask: Then who?
+ @close
+ Button|calm: It was me.
+ P|shock: BUTTON?
+ M|shock: ... You wrote the cards.
+ Button|calm: I wrote all of the cards.
+ P|sad: But you HELPED us. You told us about the room.
+ Button|sad: I wanted you to find it. I wanted you to come. You two were the ones I wanted most.
+ M|ask: Why? Why would you DO this?
+ Button|sad: I am on television every day. Everybody in the world loves me. And every night they turn off the lights, and they go home, and I sit on one of my four beds, and I listen.
+ Button|sad: And nobody is there.
+ Button|happy: So I made a place where everybody stays! Nobody goes home! Look at them! All the best dogs in the world!
+ P|sad: Button. They are not staying. They are STUCK.
+ Button|scared: That is the same thing.
+ M|sad: No. It is not.
+ ?0`,[['We are your friends. Stop this',4,`Button|sad: You say that. Then you will go home. Everybody goes home.
+  Button|calm: Tonight I will blow the whistle on every television in the world. And then nobody will ever go home again.`,()=>fS('kind',(fl('kind')||0)+1)],['You hurt our friends',0,`Button|angry: I gave them CUSHIONS!
+  Button|sad: I gave them everything. And they still look at the gate.
+  Button|calm: Tonight I will blow the whistle on every television in the world. Then nobody will look at the gate.`],['Being famous sounds nice. Can we join you?',-25,`P|shock: WHAT?
+  Button|happy: Really? You would STAY?
+  Luna|shock: Tell me this is a trick.
+  M|calm: Four beds, Luna.`,()=>fS('end','star')]])}),
+mGoons('Get to the gate!',AC[0]+2,AC[1]+20,9,['security_male_01','construction_male_05','security_female_01','construction_male_02','construction_female_01'],{solo:0,from:[AC[0],AC[1]+7,0],wh:8,hp:3,sun:4.45,st:{mus:'boss'},stP:{mus:'mystery'},
+ pre:()=>DS(`
+ @wide
+ Button|calm: Guards. Please be gentle. They are my friends.
+ P|scared: She is getting into a helicopter! That is a HELICOPTER!
+ Button|sad: I will see you on television.`),
+ post:()=>DS(`
+ @wide
+ Luna|scared: She is going back to San Fetcho. To the big tower. The show starts in one hour.
+ P|scared: That is on the other side of the WORLD!
+ M|calm: It is on the other side of a bridge. We have a car.
+ Duke|happy: We have MY car. Do not scratch it.
+ P|sad: I am so tired. My legs feel like noodles.
+ ?0`,[['We can sleep when it is over',4,`P|calm: Okay. Okay! Noodle legs, GO!`],['Carry your friend to the car',10,`P|shock: You are CARRYING me?
+  M|scared: You are ... so ... heavy.
+  P|happy: This is the best day of my life.`],['Just five minutes of sleep',-2,`Luna|scared: We do not HAVE five minutes!
+  M|calm: Only five. Somebody wake me up.
+  P|calm: Zzz.`,()=>fS('end','late')]])}),
+/* ---------------- Chapter 9 ---------------- */
+mRun('Race back to San Fetcho',[[39,500],[22,390],[12,277],[11,190],[60,11],[205,11],[320,4],[460,-40],[600,-40],[668,-44]],122,{ch:'Chapter 9: The whole world sits',solo:0,r:13,from:[40,512,Math.PI],car:['super_volt',40,508,Math.PI],sun:4.4,say:['Get on the bridge','Across the sea','Keep going!','Into town','Through downtown','To the east side','Onto the big bridge','Over the water','Into the city','To the tower'],st:{mus:'chase'},stP:{mus:'mystery'},
+ post:()=>DS(`
+ @wide
+ M|scared: There are guards on every door. There must be a hundred of them.
+ P|scared: There are two of us. That is ... less than a hundred.
+ Pixel|happy: You need more friends! I have the phone. I can make ONE call before she cuts the lines.
+ P|ask: Who do we call?
+ ?0`,[['The cats',0,`P|shock: The CATS? They HATE us!
+  M|calm: They hate being told what to do even more. Nobody has ever made a cat sit.
+  P|happy: ... That is the cleverest thing you have ever said.
+  Pixel|scared: Hello? Is this ... the cats? Please do not hang up.`,()=>fS('help','cats')],['Grubb',0,`P|ask: Our Grubb? The grumpy one?
+  M|calm: He knows every door in that tower. He used to guard it.
+  Pixel|laugh: He picked up. He was already in the car. He has been waiting for us to call!`,()=>fS('help','grubb')],['Officer Barns',0,`P|proud: He knows we are good.
+  Pixel|happy: He says he is coming! He says he will bring his BIG hat!`,()=>fS('help','barns')],['Nobody. Just the two of us',8,`P|calm: You and me?
+  M|proud: You and me.
+  P|happy: Against a hundred. That is almost fair.`,()=>fS('help','none')]])}),
+mGoons('Fight your way in',690,-50,10,['security_male_01','male_adult_17','security_female_01','male_adult_18','business_male_04'],{if:()=>fl('help')=='none',solo:0,from:[682,-50,2],wh:9,hp:3,sun:4.4,st:{mus:'boss'},stP:{mus:'calm'},
+ post:()=>DS(`
+ @two
+ P|happy: How many was that?
+ M|proud: A hundred.
+ P|laugh: It was ten.
+ M|happy: It FELT like a hundred.`)}),
+mGoons('Fight beside your new friends',690,-52,6,['security_male_01','male_adult_17','security_female_01','male_adult_18'],{if:()=>fl('help')!='none',solo:0,from:[682,-50,2],wh:12,hp:2,sun:4.4,st:{mus:'boss'},stP:{mus:'calm'},
+ post:()=>fl('help')=='cats'?DS(`
+ @two
+ P|shock: Did you SEE that? One cat sat on a guard. She just SAT on him. He gave up!
+ M|laugh: They whistled at the cats. And the cats just looked at them.
+ P|happy: Do not tell anybody I said this. Cats are quite good.
+ M|sneaky: I am telling EVERYBODY.`):fl('help')=='grubb'?DS(`
+ @wide
+ Grubb: I told them there was free cake in the car park. Forty guards. All gone. They are still looking for it.
+ P|laugh: That is not even a clever trick!
+ Grubb: You do not need a clever trick. You need to know people. And people love cake.
+ M|happy: Grubb. You are a genius.
+ Grubb: ... Nobody has ever said that before. Say it again.`):DS(`
+ @wide
+ Officer Barns: Everybody stay CALM! I have a very big hat, and I am not afraid to use it!
+ P|happy: He really came!
+ Officer Barns: I told the whole police station you are innocent. I drew a picture of your face. They all agreed. No plan at all in that face.
+ M|proud: Thank you. I think.`)}),
+mBreak('Smash the giant speakers',[[676,-52],[696,-42.5],[652,-66],[716,-76],[652,-98]],{solo:0,stage:1,wh:7,hp:3,from:[684,-50,0],sun:4.4,st:{mus:'boss'},stP:{mus:'mystery'},got:['Four left!','The windows are shaking!','Keep going! It is working!','Only one left!','They are all down!'],
+ pre:()=>DS(`
+ @low
+ P|scared: Listen. It has started. It is so HIGH. It goes right through your teeth.
+ M|scared: Look at the street. Look at all the dogs.
+ P|sad: They are all sitting down. All of them. All at the same time.
+ M|angry: Keep barking. Whatever happens, do not stop barking.`),
+ post:()=>DS(`
+ @wide
+ Miss Primrose: You two! Quick! This way, before she sees!
+ P|angry: Why should we trust YOU?
+ ${fl('prim')=='good'?`Miss Primrose: Because you were the only ones who ever asked if I was alright.`:`Miss Primrose: Because I am tired. And I am sorry. And nobody has ever growled at me so honestly.`}
+ Miss Primrose: I found her in a basket when she was so small. I thought I was giving her everything. I gave her a stage. She only wanted somebody to stay for dinner.
+ M|sad: Did you ever stay for dinner?
+ Miss Primrose: ... I was always so busy.
+ Miss Primrose: She is on the big stage. She has the silver whistle. The whole world is watching. If you can bark louder than that whistle, they will all hear you.
+ ?0`,[['Come with us and tell her that',3,`Miss Primrose: I do not have a card for that.
+  M|calm: You do not need a card.`,()=>fS('kind',(fl('kind')||0)+1)],['How loud is loud?',2,`Miss Primrose: Louder than anything.
+  P|proud: Finally. My moment.`]])}),
+mLoud('Bark louder than the whistle',696,-49,{solo:0,stage:1,from:[686,-49,1.571],wh:5.5,k:.04,d:.05,sun:4.4,go:'Get to the stage',txt:'BARK! Wake up the world!',st:{mus:'boss',fix:1,at:[697,-49,1.571],pos:{button:[0,6.2,Math.PI,'sit']}},stP:{mus:'calm',fix:1,at:[696,-49,1.571],also:['luna','duke']},say:[['One dog heard you!','P','happy'],['The whole street is barking!','luna','howl'],['The whole CITY is barking!','duke','happy'],['The whole world is barking!','maple','howl']],
+ pre:()=>DS(`
+ @close
+ Button|happy: Good evening, Good Boys and Good Girls! This is Button! Tonight I have a very special song for you!
+ Button|happy: When you hear it, you will feel sleepy. And then you will come to MY house. And we will be friends for ever and ever!
+ P|angry: BUTTON! STOP!
+ Button|sad: You came. I knew you would come. Sit down. Please. It is almost time.
+ M|angry: We are not very good at sitting.
+ P|proud: We are very good at THIS.`),
+ post:()=>DS(`
+ @wide
+ Luna|happy: Listen! Listen to that! It is EVERYBODY!
+ Duke|proud: I can hear my cousin. He lives four countries away.
+ P|happy: We did it! We woke up the WORLD!
+ M|scared: Where is Button?
+ Luna|scared: She took the whistle and ran. There! The long black car!
+ M|scared: She is all by herself. She can not even see over the steering wheel!
+ P|scared: She does not know how to DRIVE!`)}),
+/* ---------------- Chapter 10 ---------------- */
+mChase('Stop Button before she crashes',dHw(2,[600,-215],[20,-462]),{ch:'Chapter 10: Good dog',solo:0,open:1,s0:30,k:'limo',nm:'car',hp:1.1,top:16.5,wait:3.5,from:[626,-196,-2.6],car:['super_gt',622,-190,-2.6],sun:4.35,...(o=>({on(v){wx='rain';wT_=400;o.v=v},off(){wx='clear';wT_=80}}))({}),st:{mus:'chase'},stP:{mus:'sad'},
+ pre:()=>DS(`
+ @two
+ P|scared: It is raining. The road is going to be so slippery.
+ M|calm: Then we stop her gently.
+ P|ask: Can you stop a car GENTLY?
+ M|scared: We are about to find out.`),
+ post:()=>DS(`
+ @low
+ P|scared: She jumped out! She is running up the hill!
+ M|scared: That is not a hill. That is the edge.
+ P|scared: BUTTON! WAIT!`)}),
+mRun('Reach Button before she falls',[[2,-486],[-14,-512],[-30,-538],[-46,-560]],30,{solo:0,r:5,from:[14,-470,-2.6],sun:4.5,...dWx('rain'),say:['Up the path','Do not slip','Higher!','She is right there!'],st:{mus:'chase'},stP:{mus:'sad',also:[]},
+ post:()=>{const L=[['Forgive her',6,DS(`
+  M|calm: You did a bad thing. A really bad thing. But I have seen a bad dog, Button. And you are not one.
+  Button|sad: Then what am I?
+  P|calm: You are a good dog who had a very bad idea. All by herself.
+  M|calm: That is what happens when you have ideas all by yourself.
+  Button|sad: What do I do with the whistle?
+  ?0`,[['Break it',4,`M|calm: Put it on the ground. Together. One, two ...
+   @close
+   Button|shock: It is broken.
+   P|happy: How does it feel?
+   Button|happy: ... Quiet. The good kind.`,()=>fS('wh','break')],['Let Button choose',6,`M|calm: It is yours. You choose.
+   Button|scared: Nobody ever let me choose.
+   Button|proud: ... Then I choose the sea.
+   P|happy: WOW. What a THROW.`,()=>fS('wh','choose')],['Keep it. You never know',-15,`P|shock: You are KEEPING it?
+   M|sneaky: Somebody has to look after it.
+   P|scared: Why are you looking at me like that?`,()=>fS('wh','keep')]]),()=>fS('fin','forgive')],['Come and live with us',8,`Button|shock: With ... you? In your HOUSE?
+  P|happy: There is one sofa. We all sleep on it. ${nm(me.i)} snores.
+  M|calm: That is ${oN()}. ${oN()} snores.
+  Button|scared: But I did all those terrible things.
+  M|calm: Then you can start with the washing up.
+  Button|happy: I do not know what that is! I would LOVE to!`,()=>fS('fin','family')]];
+ if(fl('pearl'))L.push(['Somebody is here to see you',5,`Pearl|sad: Hello, Button.
+  Button|shock: ... I know that voice.
+  Pearl|sad: You had a blue blanket. You used to chew the corner. You would not sleep unless your nose was in my ear.
+  Button|shock: Pearl? PEARL! I looked for you! I looked in every single town in the world!
+  Pearl|sad: I ran after that car. I ran until I fell over.
+  Button|sad: I thought you did not want me.
+  Pearl|sad: You silly, silly, tiny little dog. Come here.`,()=>fS('fin','pearl')]);
+ L.push(['Tell the whole world what she did',-6,`Button|scared: Please. Please do not tell them.
+  M|angry: Forty dogs, Button. Forty families.
+  P|sad: ... It is the truth. But it does not feel very good.
+  Button|sad: No. You are right. They should know.`,()=>fS('fin','tell')]);
+ return DS(`
+ @wide
+ Button|scared: Do not come any closer!
+ P|scared: Button. You are standing on the very edge.
+ Button|sad: They all woke up. They all went home. Every one of them. I heard them go.
+ M|calm: Yes. They did.
+ Button|sad: I only wanted somebody to stay.
+ P|sad: We know.
+ Button|sad: Nobody ever stays.
+ M|calm: We are here. It is raining, and it is cold, and it is the middle of the night. And we are here.
+ ?0`,L)}}));
+
+/* ================= fifteen ways for it to end ================= */
+const TOWN_=[0,-19,0],ENDS=[
+['bff','Best Friends Forever','Be the best friends in the world, then let Button choose',{at:[-138,-118,2.4],L:()=>DS(`
+ @two
+ M|calm: The sun is coming up.
+ P|calm: We have been awake for two days.
+ M|happy: It was a good two days.
+ P|ask: Do you remember the bench? And the sock?
+ M|laugh: It was a HAT.
+ P|happy: If you could go back to that day, would you still give me half of the chip?
+ M|calm: No.
+ P|shock: NO?
+ M|happy: I would give you the whole chip.
+ P|sad: ... I have something in my eye. It is a big one. It is in both eyes.`)}],
+['family','One Big Family','Give Button a home',{at:[243,-116,0],L:()=>DS(`
+ @wide
+ Button|happy: This is my BED? But it is a cardboard box!
+ P|happy: It is the BEST cardboard box. I tried all of them.
+ Button|ask: And you will still be here in the morning?
+ M|calm: We will be here in the morning.
+ Button|ask: And the morning after?
+ P|laugh: Button. We live here. You live here. That is how it works.
+ Button|happy: ... Good night, ${nm(0)}. Good night, ${nm(1)}.
+ M|calm: Good night, Button.
+ Button|happy: Good night, box.`)}],
+['good','Good Dogs','Forgive Button and let her choose',{also:['luna','duke'],L:()=>DS(`
+ @wide
+ Officer Barns: By order of the town, I give you these two medals. They are made of cheese.
+ P|shock: CHEESE medals?
+ Luna|laugh: ${oN()} has already eaten one.
+ M|proud: So, are we good dogs now?
+ Officer Barns: You always were. We just forgot to say it.
+ Duke|calm: Hm. Say it again. Slower.
+ Officer Barns: Good. Dogs.
+ P|happy: Oh, that is NICE.`)}],
+['lone','Lone Wolf','Push your friend away and never say sorry',{solo:1,at:[-138,-118,2.4],L:()=>DS(`
+ @low
+ M|calm: We saved them. All of them. Everybody went home.
+ M|calm: ${oN()} went home too.
+ M|sad: I got a medal. I do not know who to show it to.
+ M|sad: ...
+ M|howl: Awoooo.
+ M|sad: Nobody. That is fine. That is what I wanted.
+ M|sad: ... I should have said sorry when I had the chance.`)}],
+['late','Too Late','Sleep when there is no time to sleep',{L:()=>DS(`
+ @wide
+ M|scared: What time is it? How long did we sleep?
+ P|scared: It is so quiet. Why is it so quiet?
+ M|shock: The town is empty. There are no dogs. There are no dogs ANYWHERE.
+ Miss Primrose: Good morning, Good Boys and Good Girls! Everybody is with Button now! Everybody is so, so happy!
+ P|sad: We are the only two left.
+ M|sad: I said five minutes.
+ P|calm: Then we go and get them back. However long it takes.
+ M|calm: However long it takes.`),tv:['Miss Primrose']}],
+['star','The New Star','Join Button when she asks you to stay',{at:[AC[0]-20,AC[1],-1.571],fix:1,crowd:1,L:()=>DS(`
+ @wide
+ Miss Primrose: And here they are! The two newest stars in the world! ${nm(me.i)} and ${oN()}!
+ P|calm: The sofa is very soft.
+ M|calm: The food is very good.
+ P|sad: Do you hear that?
+ M|ask: Hear what?
+ P|sad: Nothing. That is what I mean. Nobody ever barks here.
+ Button|happy: Smile! We are on television!
+ M|calm: ... Smile, ${oN()}.
+ P|sad: I am smiling.`)}],
+['grubb','Grubb\'s Day Off','Ask Grubb for help',{also:['duke'],L:()=>DS(`
+ @wide
+ Grubb: So this is it, then. A day off. I have never had one of these.
+ P|ask: What do you want to do?
+ Grubb: I do not know. What do YOU do all day?
+ M|proud: Sleep. Dig. Eat. Bark at the post. Sleep.
+ Grubb: Every day?
+ P|happy: Every day!
+ Grubb: ... I have been doing everything wrong.
+ Duke|calm: He is lying on the grass. He is rolling. Grubb is ROLLING.
+ Grubb: THIS IS WONDERFUL!`)}],
+['pearl','Pearl and Button','Find out who the other puppy is, and bring her',{L:()=>DS(`
+ @wide
+ Pearl|happy: And THIS is the fountain. And that is the bench. And this is where I once fell in the fountain.
+ Button|happy: Can I fall in the fountain?
+ Pearl|laugh: You can fall in ANYTHING you like!
+ M|happy: Look at them.
+ P|happy: Same ears. Same nose. Same terrible singing.
+ Button|ask: Pearl? When you go home tonight ...
+ Pearl|calm: WE, darling. When WE go home tonight.
+ Button|happy: ... We.`)}],
+['whistle','The Whistle','Keep something you should not keep',{L:()=>DS(`
+ @low
+ M|sneaky: It is very small. It is very shiny.
+ P|scared: I thought you threw that away.
+ M|calm: I was going to. I just wanted to see what happens.
+ P|scared: You KNOW what happens.
+ M|sneaky: Just one time. Just to get the last sausage.
+ P|scared: ${nm(me.i)}. Please put it dow-
+ P|calm: ...
+ M|calm: Good dog.`),end:()=>dWhis()}],
+['broken','Broken Whistle','Forgive Button and break it together',{at:[60,488,Math.PI],L:()=>DS(`
+ @two
+ M|calm: One half in the sea.
+ P|calm: And the other half in the sea too. But further away.
+ M|proud: Nobody will ever sit again.
+ P|ask: I would sit for a biscuit.
+ M|laugh: That is different. That is a DEAL.
+ P|happy: What do we do now?
+ M|happy: Whatever we want. That is the whole point.
+ P|happy: Race you to the car!`)}],
+['sausage','Sausage Ending','Follow your stomach at the port',{at:[694,500,2.6],also:['ziggy'],L:()=>DS(`
+ @wide
+ Ziggy|happy: This is the greatest day of my LIFE!
+ M|happy: Eleven thousand sausages. I counted. Then I ate some, and I had to count again.
+ Ziggy|ask: Did we forget something?
+ M|calm: I do not think so.
+ Ziggy|ask: I feel like there was a thing. A big thing. With a friend.
+ M|calm: ...
+ M|calm: Pass me another sausage.`)}],
+['cats','Cat Truce','Call somebody you would never call',{L:()=>DS(`
+ @two
+ P|scared: They are all looking at us.
+ M|calm: That is just what cats do.
+ P|ask: So it is peace? For ever?
+ M|calm: They said: "Peace until Thursday."
+ P|happy: That is four whole days!
+ M|sneaky: They also said we have to stop chasing them.
+ P|shock: ALL of us?
+ M|calm: Until Thursday.
+ P|sneaky: What about slowly? Can we chase them SLOWLY?`)}],
+['sorry','Say Sorry','Hurt your friend, then mean it when you say sorry',{at:[-138,-118,2.4],L:()=>DS(`
+ @two
+ P|calm: I kept the sorry, you know.
+ M|ask: You kept it?
+ P|calm: In my head. For when it is dark.
+ M|sad: I will make you another one, if that one runs out.
+ P|laugh: You are planning to be horrible again?
+ M|calm: No. But I am planning to be here for a very long time. So it will probably happen.
+ P|happy: Me too.
+ M|happy: Good.
+ P|happy: ... BARK.
+ M|laugh: I love it. I really do.`)}],
+['goodbye','Goodbye, Button','Tell the whole world the truth',{also:['luna'],L:()=>DS(`
+ @wide
+ Miss Primrose: This is the last show. There will be no more shows.
+ Luna|calm: They sent Button to live on a farm. A real one. I asked.
+ P|ask: Is she sad?
+ Luna|calm: She was. Then a sheep sat next to her. It just ... stayed there.
+ M|calm: Do you think we did the right thing?
+ P|sad: I think we did a true thing. I hope it was also a right thing.
+ M|calm: We could visit her.
+ P|happy: Thursday?
+ M|happy: Thursday.`)}],
+['secret','Everybody Out','A secret. Find ten other endings first, and be kind to everybody',{also:['luna','duke','pearl','button'],L:()=>DS(`
+ @wide
+ Luna|happy: Is that everybody?
+ Duke|proud: Forty dogs. Eleven puppies. One Grubb. All counted. Twice.
+ Pearl|happy: And one very small star.
+ Button|shy: I am not a star any more.
+ P|happy: Good! Stars are very far away! We like you HERE!
+ M|calm: So. All the endings. All the ways it could have gone.
+ P|ask: Which one was the best?
+ M|happy: The ones with you in them.
+ P|happy: That is all of them, you big potato.
+ M|happy: I know.
+ Luna|howl: Awoooo!
+ Button|howl: ... Awoo?
+ Pearl|happy: Louder, darling!
+ Button|howl: AWOOOOOO!`)}]],
+nEnd=()=>Object.keys(save.ends||{}).length,
+/* which one is it? */
+dWhich=()=>{const f=fl('fin'),w=fl('wh');if(f=='family'||f=='pearl')return fl('alone')?'lone':f;if(f=='tell')return'goodbye';if(w=='keep')return'whistle';if(fl('alone'))return'lone';if(nEnd()>=10&&!save.ends?.secret&&(fl('kind')||0)>=3)return'secret';if(w=='break')return'broken';if(fl('help')=='cats')return'cats';if(fl('help')=='grubb')return'grubb';if(fl('sorry'))return'sorry';return frV()>=80?'bff':'good'},
+dEnd=id=>{const e=ENDS.find(q=>q[0]==id)||ENDS[2],o=e[3],[X,Z,r]=o.at||TOWN_;(save.fl??={}).end='';const nw=!save.ends?.[id];(save.ends??={})[id]=1;save.end=id;save.story=STORY.length;save.run=null;store();
+ fade('',()=>{if(ride)leave();stSun=['lone','late','whistle','star'].includes(id)?2.95:2.42;wx='clear';dStage(0);dCrd(o.crowd?ROWS:null);if(o.solo)save.solo=1;else if(save.solo){save.solo=0;frBack()}if(id=='sausage')save.solo=1;place(X,Z,r);talk(o.L(),()=>{o.end?.();save.solo=0;frBack();dCrd(null);dEndCard(e,nw)},{mus:id=='late'||id=='lone'||id=='whistle'||id=='star'?'sad':'calm',also:o.also,tv:o.tv,...(o.fix?{fix:1,at:o.at}:{})})})},
+dEndCard=(e,nw)=>{const n=ENDS.indexOf(e)+1,d=document.createElement('section');d.id='endC';d.innerHTML='<div><small></small><h2></h2><p></p><button class="wide hot"></button><button class="wide ghost"></button></div>';const [a,b]=d.querySelectorAll('button');d.querySelector('small').textContent=`Ending ${n} of 15`;d.querySelector('h2').textContent=e[1];d.querySelector('p').textContent=nEnd()>=15?'You found every single ending. Good dog.':`You have found ${nEnd()} of 15${nw?'. This one is new!':''}`;a.textContent='See all the endings';b.textContent='Keep exploring';const x=f=>()=>{d.classList.remove('on');setTimeout(()=>d.remove(),500);stSun=0;f?.()};a.onclick=x(()=>open('endS'));b.onclick=x();document.body.append(d);setTimeout(()=>d.classList.add('on'),60);sfx.ding();add(3000,'The end!');pay(nw?50:5);store();label()},
+CPN=['No howl tonight','Stick together','The loneliest star','Bones in the sand','Without you','The mountain that whispers','The last boat','Perfect Paws','The whole world sits','Good dog'],
+endUI=()=>{const E_=save.ends||{},b=$('endB');$('endN').textContent=`${nEnd()} of 15`;b.innerHTML='';const g=document.createElement('div');g.className='eg';ENDS.forEach((e,i)=>{const on=E_[e[0]],c=document.createElement('div');c.className='ec'+(on?' on':'');c.innerHTML='<i></i><b></b><span></span>';c.children[0].textContent=i+1;c.children[1].textContent=on?e[1]:e[0]=='secret'?'Secret ending':'Not found yet';c.children[2].textContent=on?'Found':`Hint: ${e[2]}`;g.append(c)});b.append(g);
+ const top=Math.max(0,...Object.keys(save.cps||{}).map(Number),STORY[save.story]?chN(save.story):0),K_=[...Array(top)].map((_,i)=>i+1);if(top){const h=document.createElement('h3');h.textContent='Go back and choose again';const p=document.createElement('p');p.textContent='Your endings stay found. The story starts again from the chapter you pick.';b.append(h,p);const r_=document.createElement('div');r_.className='er';for(const k of K_){const t=document.createElement('button');t.className='wide ghost';t.innerHTML='<b></b><span></span>';t.firstChild.textContent=k;t.lastChild.textContent=CPN[k-1]||'';t.onclick=()=>dBackTo(k,t);r_.append(t)}b.append(r_)}},
+dBackTo=(k,t)=>{const c=save.cps?.[k]||{s:STORY.indexOf(STORY.filter(x=>x.ch)[k-1]),fl:k>1?{...save.fl,end:'',fin:'',wh:'',alone:0,left:0,sorry:0}:{},fr:frV(),so:0,w:me.i};if(!t.sure){for(const q of t.parentNode.children){q.sure=0;q.classList.remove('sure');q.lastChild.textContent=CPN[q.firstChild.textContent-1]}t.sure=1;t.classList.add('sure');t.lastChild.textContent='Tap again to go back here';return}
+ if(nt_.on)ntEnd();cur()?.off?.();save.story=c.s;save.fl={...c.fl};save.fr=c.fr;save.solo=c.so;save.end='';save.preS=-1;save.chS='';save.run=null;me=dogs[c.w||0];store();closeAll();audio();const go=()=>{start('story');place(...SPOT(save.story))};if(playing){go();begin()}else enterW(go,()=>begin())};
 
 /* ================= photo mode ================= */
 let dl_=null;try{window.cloudSave?.use?.('downloads')?.then(d=>dl_=d,()=>{})}catch(e){}
@@ -5937,7 +6667,7 @@ press('bDo',()=>doIt());press('bSniff',()=>sniff());
 const stack=[],show=()=>{document.querySelectorAll('.sheet').forEach(s=>s.hidden=s.id!=stack[stack.length-1]);const on=stack[stack.length-1]=='dressS';if(on&&!dressing){dressD=playing?me.i:1;trying=null;rack()}if(!on&&dressing){trying=null;dogs.forEach(d=>dress(d))}{const q=!on;for(const m of[gerald,diesel,dolores,squawk])m.visible=q}if(on!=dressing){for(const o of props)o.m.visible=!on&&!o.dead;for(const o of OP)o.m.visible=!on&&o.t<=0}dogs.forEach(d=>d.m.visible=!on||d.i==dressD);walter.visible=!on;dressing=on;document.body.classList.toggle('dress',on)};
 const closeAll=()=>{stack.length=0;show()};
 const open=id=>{audio();release();if(id=='gamesS')gmUI();if(id=='list'){const G=GOALS.map((g,i)=>({g,i,n:Math.min(cnt(g[0]),g[2])})),D=x=>x.n>=x.g[2];$('gN').textContent=G.filter(D).length+' of '+G.length;$('goals').innerHTML=G.sort((a,b)=>D(a)-D(b)||a.i-b.i).map(x=>`<div class="${D(x)?'done':''}"><span class="ck">${icon('check')}</span><span>${x.g[1]}</span><em>${D(x)?'':x.n+' / '+x.g[2]}</em>${x.g[2]>1?`<u><i style="width:${x.n/x.g[2]*100}%"></i></u>`:''}</div>`).join('')}
- if(id=='pauseS'){$('pT_').textContent=save.treats;$('pCh').textContent=mode=='story'?(cur()?chap(save.story):'Story finished'):'Free roam';$('pInfo').textContent=cur()?cur().t+'.':mode=='story'?'Good dogs. The town is still yours to wreck.':'No rules, some sausages.';$('pStat').innerHTML=[[score.toLocaleString('en',{notation:score>99999?'compact':'standard'}),'score'],[save.bones.length+'/40','bones'],[GOALS.filter(g=>cnt(g[0])>=g[2]).length+'/'+GOALS.length,'goals'],[save.race?save.race+' s':'none','best race']].map(a=>`<div><b>${a[0]}</b>${a[1]}</div>`).join('')}if(id=='setS'){segs();newT=0;$('sNew').lastChild.textContent='Restart the story'}stack.push(id);show();if(id=='mapS')bigMap()};
+ if(id=='pauseS'){$('pT_').textContent=save.treats;$('pCh').textContent=mode=='story'?(cur()?chap(save.story):'Story finished'):'Free roam';$('pInfo').textContent=cur()?cur().t+'.':mode=='story'?'Good dogs. The town is still yours to wreck.':'No rules, some sausages.';$('pStat').innerHTML=[[score.toLocaleString('en',{notation:score>99999?'compact':'standard'}),'score'],[save.bones.length+'/40','bones'],[GOALS.filter(g=>cnt(g[0])>=g[2]).length+'/'+GOALS.length,'goals'],[save.race?save.race+' s':'none','best race']].map(a=>`<div><b>${a[0]}</b>${a[1]}</div>`).join('')}if(id=='endS')endUI();if(id=='setS'){segs();newT=0;$('sNew').lastChild.textContent='Restart the story'}stack.push(id);show();if(id=='mapS')bigMap()};
 document.addEventListener('click',e=>{if(e.target.closest('.sheet button,#title button,#photoS button')){audio();tone(520,700,.05,'triangle',.1)}});document.querySelectorAll('.sheet').forEach(q=>q.addEventListener('click',e=>{if(e.target==q&&q.id!='garS'&&!(q.id=='phoneS'&&Date.now()-kbT<700)){stack.pop();show()}}));$('kTab').onclick=e=>{const k=e.target.dataset.k;if(k==null)return;[...$('kTab').children].forEach(b=>b.classList.toggle('on',b==e.target));document.querySelectorAll('.kp').forEach((p,i)=>p.hidden=i!=k)};
 document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>open(b.dataset.open));document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{stack.pop();show()});$('bMenu').onclick=()=>{if(!paused())open('pauseS')};
 const segs=()=>{for(const [id,v] of[['sQ',save.q],['sT',save.tod=='gold'?'gold':save.tod?'1':''],['sW',save.wx],['sF',save.fps||60],['sP',save.showF?'1':'']])for(const b of $(id).children)b.classList.toggle('on',b.dataset.v==v);for(const id of['sMus','sSnd','sCam','pZ','pT','pH'])rng($(id))},rng=e=>{const f=(e.value-e.min)/(e.max-e.min);e.style.setProperty('--v',f*100+'%');const o=e.parentElement.querySelector('output');if(o)o.textContent=Math.round((e.id=='sCam'?+e.value:f)*100)+'%'};document.addEventListener('input',e=>e.target.type=='range'&&rng(e.target));
