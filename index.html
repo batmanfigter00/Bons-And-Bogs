@@ -887,7 +887,7 @@ let BPG=null;const BPK=(x,z)=>((x+2048)>>5)*256+((z+2048)>>5),THS=(i)=>{const F=
 const LOT=[[240,-120,20,19,2.6],[320,-50,21,20,4.9],[550,-280,21,20,5.6],[-370,-30,21,20,3.3],[680,200,20,20,10.6],[30,781,46,13.6,3.06]],lotIn=(x,z,p=0)=>thIn(x,z,p)||LOT.some(l=>Math.abs(x-l[0])<l[2]+p&&Math.abs(z-l[1])<l[3]+p);
 /* ================= Fernwood Glen, the lie of the land: a stream in a deep mossy valley with a waterfall at its head ================= */
 // x, z, half the width of the water, width of the bank, width of the slope behind it
-const GLP=[[-722,-741,12.5,5,7],[-713,-722,8.6,6,10],[-702,-705,5.4,8,13],[-699,-687,4.8,10,15],[-710,-669,5.6,9,16],[-722,-651,6.6,9,18],[-718,-631,5.8,12,24],[-702,-614,6.2,13,32],[-690,-596,9.5,13,40],[-693,-581,8.5,10,44]],GLB=[-703.2,-694,1.02,21.5,2.7,.12],glO=[0,0,0,0,0,0];
+const GLP=[[-722,-741,12.5,5,7],[-713,-722,8.6,6,10],[-702,-705,5.4,8,13],[-699,-687,4.8,10,15],[-710,-669,5.6,9,16],[-722,-651,6.6,9,18],[-718,-631,5.8,12,24],[-702,-614,6.2,13,32],[-690,-596,9.5,13,40],[-693,-581,8.5,10,44]],GLB=[-703,-694,.98,26,2.7,.12],glO=[0,0,0,0,0,0];
 const glen=(x,z)=>{if(x<-810||x>-610||z<-815||z>-515)return null;let bd=1e9;for(let i=0;i<GLP.length-1;i++){const a=GLP[i],b=GLP[i+1],dx=b[0]-a[0],dz=b[1]-a[1],t=clamp(((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz),0,1),d=Math.hypot(x-a[0]-dx*t,z-a[1]-dz*t),w=a[2]+(b[2]-a[2])*t,e=d-w;if(e<bd){bd=e;glO[0]=e;glO[1]=w;glO[2]=a[3]+(b[3]-a[3])*t;glO[3]=a[4]+(b[4]-a[4])*t;glO[4]=i+t}}return bd<90?glO:null},
 // how far up the valley side a spot is: 0 on the floor, 1 on top
 glUp=(x,z)=>{const g=glen(x,z);if(!g)return 1;const f=g[2]*(.6+.9*n2(x/17+3,z/17));return sm(f,f+g[3]*(.7+.6*n2(x/6.5,z/6.5)),g[0])},
@@ -895,7 +895,7 @@ glCut=(x,z,h)=>{const g=glen(x,z);if(!g)return h;const e=g[0],w=g[1],a=n2(x/6.5,
  const north=sm(6.6,2.2,g[4]),top=h+(5+7*b)*north*Math.exp(-(((e-f-W_-4)/20)**2));let k=sm(f,f+W_,e);k=clamp(k+.045*Math.sin(k*20+a*5)*Math.sin(k*Math.PI)*north,0,1);const q=y+(top-y)*k;return h+(q-h)*sm(6,17,roadD(x,z))*sm(90,62,e)},
 // the plank bridge: you can walk over it and swim under it
 glDeck=(x,z)=>{const [a,b,y,L,w,r]=GLB,dx=x-a,dz=z-b,u=dx*Math.cos(r)-dz*Math.sin(r),v=dx*Math.sin(r)+dz*Math.cos(r);return Math.abs(u)<L/2&&Math.abs(v)<w/2?y+1.15*Math.cos(u/L*Math.PI):-99},
-glF=(x,z,y,f)=>{if(x>-716&&x<-690&&z>-698&&z<-690){const d=glDeck(x,z);if(d>f&&y>=d-1.05)return d}return f};
+glF=(x,z,y,f)=>{if(x>-718&&x<-688&&z>-699&&z<-689){const d=glDeck(x,z);if(d>f&&y>=d-1.05)return d}return f};
 const land=(x,z)=>{let h=0,d;const m=Math.max(Math.abs(x),Math.abs(z));
  if(m<100){d=((x-HILL.x)**2+(z-HILL.z)**2)/900;if(d<1)h+=15*(1-d)**2;d=((x-POND.x)**2+(z-POND.z)**2)/(POND.r**2);if(d<1)h-=3.4*(1-d*d);d=((x-POND.x)**2+(z-POND.z)**2)/25;if(d<1)h+=5*(1-d)}
  if(m>84){const wi=1-sm(285,390,m),rd=roadD(x,z),rh=RH,pd=padD(x,z),ph=PH;let a=0;stp=0;
@@ -2065,7 +2065,7 @@ lpWall=(p,y,r,v,e)=>{let hit=0;const y0=y+.6,y1=y+1.4;if(y0>LP_.y+LP_.R)return 0
 // the car being driven: it may put its nose over a ramp it is lined up with, and roll into the loop from the right end
 let wC=null;const rmOn=(b,y)=>{const u=(wC.x-b.x)*(b.k==3?1:-1);return Math.abs(wC.z-b.z)<b.hz&&(u<=.4-b.hx||u<b.hx+.2&&y>=topOf(b,wC.x,wC.z)-.65)},
 lpLane=(c,s)=>Math.abs(c.p.z-(s>0?LP_.z:LP_.z+LP_.P))<LP_.w-.1;
-const floorAt=(x,z,y)=>{let f=paved(x,z);for(const b of near(x,z))if(Math.abs(x-b.x)<b.hx&&Math.abs(z-b.z)<b.hz){const t=topOf(b,x,z);if(t>f&&y>=t-.65)f=t}if(x<-690&&x>-716)f=glF(x,z,y,f);return lpNear(x,z)?lpFloor(x,z,y,f):f};
+const floorAt=(x,z,y)=>{let f=paved(x,z);for(const b of near(x,z))if(Math.abs(x-b.x)<b.hx&&Math.abs(z-b.z)<b.hz){const t=topOf(b,x,z);if(t>f&&y>=t-.65)f=t}if(x<-688&&x>-718)f=glF(x,z,y,f);return lpNear(x,z)?lpFloor(x,z,y,f):f};
 const walls=(p,y,r,v,e=0)=>{let hit=lpNear(p.x,p.z)&&!(wC&&wC.lp)?lpWall(p,y,r,v,e):0;for(const b of near(p.x,p.z)){if(wC&&b.k>2&&rmOn(b,y))continue;const dx=p.x-b.x,dz=p.z-b.z,ox=b.hx+r-Math.abs(dx),oz=b.hz+r-Math.abs(dz);if(ox<=0||oz<=0||y>=topOf(b,p.x,p.z)-.6)continue;
   if(ox<oz){const s=Math.sign(dx)||1;p.x+=s*ox;if(v.x*s<0){hit=Math.max(hit,-v.x*s);v.x*=-e}}else{const s=Math.sign(dz)||1;p.z+=s*oz;if(v.z*s<0){hit=Math.max(hit,-v.z*s);v.z*=-e}}}
  for(const a of['x','z'])if(Math.abs(p[a])>W-8){p[a]=clamp(p[a],8-W,W-8);v[a]*=-e}return hit};
