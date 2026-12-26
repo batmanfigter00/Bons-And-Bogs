@@ -3,7 +3,8 @@ const C='bons-and-bogs-1';
 let fresh=false;
 const same=(a,b)=>{const k=r=>r&&(r.headers.get('etag')||r.headers.get('last-modified'));return k(a)&&k(a)===k(b)};
 self.addEventListener('install',()=>self.skipWaiting());
-self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+// a new keeper throws the old page away, so a bad one can never get stuck on the phone
+self.addEventListener('activate',e=>e.waitUntil((async()=>{const c=await caches.open(C);await c.delete(new URL('./',self.registration.scope).href);await self.clients.claim()})()));
 self.addEventListener('message',e=>{if(e.data=='new?'&&fresh)e.source.postMessage('new')});
 self.addEventListener('fetch',e=>{
   const q=e.request;if(q.method!=='GET')return;
