@@ -10,7 +10,7 @@ self.addEventListener('fetch',e=>{
   const q=e.request;if(q.method!=='GET')return;
   const u=new URL(q.url),mine=u.origin===location.origin,page=q.mode==='navigate';
   if(!mine&&!/(^|\.)(cdnjs\.cloudflare\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)$/.test(u.hostname))return;
-  const key=page?new URL('./',self.registration.scope).href:q;
+  const back=page&&/old\.html$/.test(u.pathname),key=page?new URL(back?'old.html':'./',self.registration.scope).href:q;
   e.respondWith((async()=>{
     const c=await caches.open(C),old=await c.match(key);
     if(page)fresh=false;
@@ -19,7 +19,7 @@ self.addEventListener('fetch',e=>{
       const r=await(mine?fetch(page?key:q,{cache:'no-cache'}):fetch(q));
       if((r.ok||r.type==='opaque')&&!(old&&same(old,r))){
         await c.put(key,r.clone());
-        if(old&&page)fresh=true;if(fresh&&page)for(const w of await self.clients.matchAll())w.postMessage('new');
+        if(old&&page)fresh=!back;if(fresh&&page)for(const w of await self.clients.matchAll())w.postMessage('new');
       }
       return r;
     })();
