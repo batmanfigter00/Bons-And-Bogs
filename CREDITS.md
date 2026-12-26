@@ -14,6 +14,10 @@ Changed for this game: fewer triangles, smaller textures and a different file fo
 
 **Dog movement:** real dog recordings from [motion_imitation](https://github.com/erwincoumans/motion_imitation).
 
+**Bogart and Bonnie barking:** [My Dog George](https://freesound.org/people/ronfont/sounds/30344/) by ronfont and [Dog Barking - Shih Tzu Pug](https://freesound.org/people/bspiller5/sounds/180256/) by bspiller5, both [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/); [DogBARKING](https://freesound.org/people/ahill86/sounds/207124/) by ahill86, CC0. Changed for this game: cut, slowed a little and cleaned.
+
+**Letters on the start screen:** the logo is drawn with [Cinzel Decorative](https://github.com/NDISCOVER/Cinzel-Decorative) by Natanael Gama and the menu uses [EB Garamond](https://github.com/octaviopardo/EBGaramond12) by the EB Garamond Project Authors, both SIL Open Font License 1.1.
+
 **Dog voices, engines, horns, glass and nature:** CC0 recordings from [freesound.org](https://freesound.org), picked from [ESC-50](https://github.com/karolpiczak/ESC-50), cut and cleaned for this game.
 
 **Music:** written for this game, played with the [FluidR3](https://member.keymusician.com/Member/FluidR3_GM/) instruments, MIT licence.
