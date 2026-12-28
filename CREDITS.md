@@ -20,7 +20,7 @@ Changed for this game: fewer triangles, smaller textures and a different file fo
 
 **Dog voices, engines, horns, glass and nature:** CC0 recordings from [freesound.org](https://freesound.org), picked from [ESC-50](https://github.com/karolpiczak/ESC-50), cut and cleaned for this game.
 
-**Music:** written for this game, played with the [FluidR3](https://member.keymusician.com/Member/FluidR3_GM/) instruments, MIT licence.
+**Music:** written for this game, played with real recorded notes from [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE), CC0, and the [FluidR3](https://member.keymusician.com/Member/FluidR3_GM/) instruments, MIT licence.
 
 **Bonnie and Bogart in 3D:** made with [Tripo](https://www.tripo3d.ai).
 
