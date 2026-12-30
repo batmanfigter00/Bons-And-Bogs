@@ -32,6 +32,8 @@ Changed for this game: fewer triangles, smaller textures and a different file fo
 
 **Cats:** "Bengal Cat" from [mint.gg](https://mint.gg/free-3d-models/bengal-cat), CC0, rigged in [vibe-aquarium-sim](https://github.com/deadronos/vibe-aquarium-sim). Recoloured for this game.
 
+**Horses, cows, sheep, pigs, goat and donkey:** [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) animals, MIT licence, Copyright (c) 2020 Microsoft. Changed for this game: smaller files, smaller textures and our own movement.
+
 **People:** [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) avatars, MIT licence, from [rocketbox-threejs](https://github.com/ch-bas/rocketbox-threejs). Changed for this game: fitted to our own skeleton, smaller textures and a different file format. The licence is in people/LICENSE.txt.
 
 **How people move:** 86 motion capture recordings from [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox), MIT licence, Copyright (c) 2020 Microsoft. Changed for this game: fitted to our own skeleton and packed small.
